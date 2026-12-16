@@ -35,6 +35,9 @@
     /* shrinks the home-page card deck as a unit on shorter viewports, so the
        hero fits in one screen on laptops instead of needing to zoom out */
     --deck-scale: 1;
+    /* rendered height of the absolutely-positioned name+nav bar, measured so
+       every page can reserve exactly this much clearance beneath it */
+    --header-h: 164px;
   }
   @media (max-height:1000px){ :root{ --deck-scale: 0.88; } }
   @media (max-height:900px){ :root{ --deck-scale: 0.76; } }
@@ -138,7 +141,7 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{padding:56px 0 56px;}
+  .hero{padding:calc(56px + var(--header-h)) 0 56px;}
   .hero-kicker{
     font-family:"IBM Plex Mono", monospace;
     font-size:12px; letter-spacing:.12em; text-transform:uppercase;
@@ -229,7 +232,7 @@
   .cv-note{font-size:.85rem; color:var(--ink-soft); margin-top:18px; line-height:1.55; max-width:70ch;}
 
   /* ---------- cv & editorial tabs ---------- */
-  .tabs-wrap{padding-top:8px;}
+  .tabs-wrap{padding-top:calc(8px + var(--header-h));}
   .tab-buttons{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
   .tab-btn{
     font-family:"IBM Plex Mono", monospace;
@@ -276,7 +279,7 @@
   .cfp-list .cfp-ongoing{color:var(--ochre-text); font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em;}
 
   /* ---------- project spotlight ---------- */
-  .project{padding-top:8px;}
+  .project{padding-top:calc(8px + var(--header-h));}
   .project-head{display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap;}
   .project-head h2{font-size:2rem;}
   .project-status{
@@ -292,7 +295,7 @@
 
   /* ---------- gallery ---------- */
   .gallery-head{
-    padding-top:8px;
+    padding-top:calc(8px + var(--header-h));
     display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap;
   }
   .gallery-head h2{font-size:2rem;}
@@ -422,7 +425,7 @@
     background:radial-gradient(60% 52% at 50% 20%, rgba(247,242,232,.88) 0%, rgba(247,242,232,.52) 45%, rgba(247,242,232,0) 78%);
   }
   .landing-head, .deck, .quick-jump{position:relative; z-index:1;}
-  .landing-head{max-width:720px; margin:0 auto;}
+  .landing-head{max-width:720px; margin:var(--header-h) auto 0;}
   .landing-head .hero-kicker{margin-bottom:clamp(8px, 2vh, 18px);}
   .landing-title{
     font-size:clamp(1.9rem, 4.6vw, 2.9rem); line-height:1.15; margin:0 auto; max-width:30ch;
@@ -606,10 +609,11 @@
     .jump-flash{animation:none !important;}
   }
 
-  /* ---------- glass header over full-bleed photo ---------- */
-  .glass-hero{position:relative; overflow:hidden;}
-  .glass-hero-bg{position:absolute; inset:0; z-index:0;}
-  .glass-hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block;}
+  /* ---------- glass header, floating over whichever photo/section is on top ----------
+     no background image of its own: it overlays the landing section's existing
+     hero photo on Home, and a plain panel on every other page (which add
+     matching top clearance below so their content isn't hidden underneath). */
+  .glass-hero{position:absolute; top:0; left:0; right:0; z-index:20;}
   .glass-hero .graticule, .glass-hero .sitenav{position:relative; z-index:2;}
   .glass-hero .graticule{
     background:rgba(253,248,237,.66);
@@ -652,7 +656,6 @@
 </style>
 
 <div class="glass-hero">
-<div class="glass-hero-bg" aria-hidden="true"><img class="glass-hero-img" src="bird-flight-01.jpg" alt=""></div>
 <div class="graticule graticule-title">
   <span class="masthead-name">Lavanya Gupta &middot; Geographer</span>
   <span class="masthead-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener" style="white-space:nowrap;">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></span>
