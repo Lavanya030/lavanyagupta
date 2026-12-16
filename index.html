@@ -32,6 +32,16 @@
     /* a plain (non-gradient) ochre, for places -- like box-shadow -- that need a flat color */
     --ochre-glow:#f3dcc5;
     color-scheme: light;
+    /* shrinks the home-page card deck as a unit on shorter viewports, so the
+       hero fits in one screen on laptops instead of needing to zoom out */
+    --deck-scale: 1;
+  }
+  @media (max-height:1000px){ :root{ --deck-scale: 0.90; } }
+  @media (max-height:900px){ :root{ --deck-scale: 0.80; } }
+  @media (max-height:820px){ :root{ --deck-scale: 0.66; } }
+  @media (max-height:760px){ :root{ --deck-scale: 0.56; } }
+  @media (max-height:700px){
+    :root{ --deck-scale: 0.47; }
   }
   /* Dark mode intentionally removed -- the site always renders in this one palette,
      regardless of the visitor's system theme. */
@@ -400,7 +410,7 @@
   /* ---------- home: collage card deck ---------- */
   .landing{
     position:relative; overflow:hidden;
-    padding:28px 0 40px; text-align:center;
+    padding:clamp(12px, 2vh, 28px) 0 clamp(14px, 3vh, 40px); text-align:center;
     background:var(--paper); /* shows while the flight frames load, and if they fail */
   }
   /* the real painted Munsiyari scene + the bird's flight path across it --
@@ -418,6 +428,7 @@
   }
   .landing-head, .deck, .quick-jump{position:relative; z-index:1;}
   .landing-head{max-width:720px; margin:0 auto;}
+  .landing-head .hero-kicker{margin-bottom:clamp(8px, 2vh, 18px);}
   .landing-title{
     font-size:clamp(1.9rem, 4.6vw, 2.9rem); line-height:1.15; margin:0 auto; max-width:30ch;
   }
@@ -429,9 +440,9 @@
   }
   .landing-hl span{position:relative; z-index:1;}
   .landing-sub{
-    color:var(--ink-soft); font-size:1.02rem; margin:16px auto 0; line-height:1.6; max-width:52ch;
+    color:var(--ink-soft); font-size:1.02rem; margin:clamp(8px, 2vh, 16px) auto 0; line-height:1.6; max-width:52ch;
   }
-  .deck{position:relative; margin:56px auto 0; max-width:1080px; min-height:1px;}
+  .deck{position:relative; margin:clamp(16px, 3.5vh, 56px) auto 0; max-width:1080px; min-height:1px;}
   .deck-stickies{
     display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 18px;
   }
@@ -527,7 +538,11 @@
   }
   .deck-card-cap small{font-size:11.5px; color:var(--ink-soft); line-height:1.4; display:block;}
   @media (min-width:980px){
-    .deck{min-height:380px; text-align:left;}
+    .deck{height:calc(380px * var(--deck-scale)); text-align:left;}
+    .deck-art{
+      position:relative; height:380px;
+      transform:scale(var(--deck-scale)); transform-origin:top center;
+    }
     .deck-cards{display:block;}
     .deck-stickies{display:block; margin:0;}
     .deck-card{position:absolute; max-width:none;}
@@ -574,7 +589,17 @@
     85%{transform:translate(-17px, -20px) rotate(-28deg); opacity:0;}
     100%{transform:translate(0,0) rotate(-4deg); opacity:0;}
   }
-  .landing-note{color:var(--ink-soft); margin-top:36px; font-size:11.5px;}
+  .landing-note{color:var(--ink-soft); margin-top:clamp(10px, 2.5vh, 36px); font-size:11.5px;}
+  /* very short viewports (e.g. a laptop's visible area once browser chrome is
+     subtracted): tighten the hero's remaining spacing beyond what the vh clamps
+     above reach on their own, on top of the smaller --deck-scale tier. */
+  @media (max-height:700px){
+    .landing{padding:10px 0 12px;}
+    .landing-head .hero-kicker{margin-bottom:6px;}
+    .landing-sub{margin-top:6px;}
+    .deck{margin-top:12px;}
+    .landing-note{margin-top:8px;}
+  }
   @media (prefers-reduced-motion: reduce){
     .deck-card{transition:none;}
     .sticky{transition:none;}
@@ -616,6 +641,7 @@
     </div>
 
     <div class="deck">
+     <div class="deck-art">
       <div class="deck-stickies">
         <button type="button" class="sticky s1" data-jump="awards" title="Jump to Awards &amp; fellowships">RSA Fellow 2026</button>
         <button type="button" class="sticky s2 page-btn" data-page="bhupath" title="Open the BhuPath page">Building BhuPath &mdash; a free guide for early&#8209;career researchers</button>
@@ -684,6 +710,7 @@
           <span class="deck-card-cap"><b>Mapping</b><small>GIS &amp; cartography</small></span>
         </button>
       </div>
+     </div>
     </div>
 
     <div class="quick-jump">
