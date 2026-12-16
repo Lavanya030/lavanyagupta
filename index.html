@@ -559,21 +559,24 @@
        viewport WIDTH) and --deck-top (top, vertical stagger, driven by
        available viewport HEIGHT) independently -- cards' own width/height
        are never scaled, so they stay full size regardless of either. */
-    .deck{height:calc(240px + 170px * var(--deck-top)); text-align:left; max-width:calc(240px + 880px * var(--deck-spread));}
+    .deck{height:calc(240px + 170px * var(--deck-top)); text-align:left; max-width:calc(240px + 704px * var(--deck-spread));}
     .deck-art{position:relative; height:100%;}
     .deck-cards{display:block;}
     .deck-stickies{display:block; margin:0;}
     .deck-card{position:absolute; max-width:none;}
-    .c-photo{left:0; top:calc(6px * var(--deck-top)); width:297px; transform:rotate(-5deg); z-index:3;}
-    .c-about{left:calc(300px * var(--deck-spread)); top:calc(76px * var(--deck-top)); width:177px; transform:rotate(4deg); z-index:4;}
+    /* cards pulled in closer (left offsets compressed to ~80% of their old
+       spread) for a tighter, slightly-stacked look -- widths untouched.
+       top offsets form a smooth curve, deepest at the center (CV card). */
+    .c-photo{left:0; top:calc(7px * var(--deck-top)); width:297px; transform:rotate(-5deg); z-index:1;}
+    .c-about{left:calc(240px * var(--deck-spread)); top:calc(56px * var(--deck-top)); width:177px; transform:rotate(4deg); z-index:2;}
     .c-about .deck-card-photo{height:195px;}
-    .slot-cv{position:absolute; left:calc(462px * var(--deck-spread)); top:calc(-10px * var(--deck-top)); width:246px; z-index:5;}
+    .slot-cv{position:absolute; left:calc(370px * var(--deck-spread)); top:calc(72px * var(--deck-top)); width:246px; z-index:3;}
     .slot-cv .c-cv{position:static; width:100%; max-width:none; transform:rotate(-3deg);}
-    .c-bhupath{left:calc(650px * var(--deck-spread)); top:calc(94px * var(--deck-top)); width:263px; transform:rotate(6deg); z-index:3;}
-    .c-mapping{left:calc(880px * var(--deck-spread)); top:calc(8px * var(--deck-top)); width:205px; transform:rotate(-7deg); z-index:4;}
+    .c-bhupath{left:calc(520px * var(--deck-spread)); top:calc(56px * var(--deck-top)); width:263px; transform:rotate(6deg); z-index:4;}
+    .c-mapping{left:calc(704px * var(--deck-spread)); top:calc(7px * var(--deck-top)); width:205px; transform:rotate(-7deg); z-index:5;}
     .sticky{position:absolute; max-width:250px; z-index:6;}
-    .s1{left:calc(20px * var(--deck-spread)); top:calc(-30px * var(--deck-top)); transform:rotate(-8deg);}
-    .s2{left:calc(718px * var(--deck-spread)); top:calc(292px * max(var(--deck-top), 0.9)); transform:rotate(6deg);}
+    .s1{left:calc(20px * var(--deck-spread)); top:calc(-29px * var(--deck-top)); transform:rotate(-8deg);}
+    .s2{left:calc(588px * var(--deck-spread)); top:calc(254px * max(var(--deck-top), 0.9)); transform:rotate(6deg);}
     .prop-btn{display:flex;}
     .prop-trophy{top:-36px; right:-28px; color:var(--ochre-text);}
     .prop-trophy svg{width:62px; height:62px; display:block; animation:trophyWiggle 6.5s ease-in-out infinite;}
@@ -1680,24 +1683,18 @@
     return;
   }
 
-  var playing = false;
-  function playOnce(){
-    if(playing) return;
-    playing = true;
-    var i = 0;
-    var iv = setInterval(function(){
-      img.src = frames[i];
-      i++;
-      if(i >= frames.length){
-        clearInterval(iv);
-        playing = false;
-      }
-    }, 110); // ~9fps across 15 frames, one pass takes about 1.6s
-  }
-
+  // continuous back-and-forth loop (1 -> last -> 1 -> ...) so the bird never
+  // snaps/teleports between passes -- each step only ever moves one frame.
+  var i = 0, dir = 1;
   img.src = frames[0];
-  setTimeout(playOnce, 600);       // first flight shortly after the page settles
-  setInterval(playOnce, 14000);    // then an occasional repeat, not a constant loop
+  setTimeout(function(){
+    setInterval(function(){
+      img.src = frames[i];
+      if(i === frames.length - 1) dir = -1;
+      else if(i === 0) dir = 1;
+      i += dir;
+    }, 110); // ~9fps, one full there-and-back loop takes about 6.6s
+  }, 600); // first flight shortly after the page settles
 })();
 </script>
 
