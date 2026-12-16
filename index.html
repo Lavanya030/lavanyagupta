@@ -36,13 +36,11 @@
        hero fits in one screen on laptops instead of needing to zoom out */
     --deck-scale: 1;
   }
-  @media (max-height:1000px){ :root{ --deck-scale: 0.90; } }
-  @media (max-height:900px){ :root{ --deck-scale: 0.80; } }
-  @media (max-height:820px){ :root{ --deck-scale: 0.66; } }
-  @media (max-height:760px){ :root{ --deck-scale: 0.56; } }
-  @media (max-height:700px){
-    :root{ --deck-scale: 0.47; }
-  }
+  @media (max-height:1000px){ :root{ --deck-scale: 0.88; } }
+  @media (max-height:900px){ :root{ --deck-scale: 0.76; } }
+  @media (max-height:820px){ :root{ --deck-scale: 0.60; } }
+  @media (max-height:760px){ :root{ --deck-scale: 0.50; } }
+  @media (max-height:700px){ :root{ --deck-scale: 0.42; } }
   /* Dark mode intentionally removed -- the site always renders in this one palette,
      regardless of the visitor's system theme. */
   @keyframes pop-in{
@@ -105,7 +103,7 @@
   /* ---------- site nav ---------- */
   .sitenav{
     position:sticky; top:0; z-index:20;
-    display:flex; gap:6px; flex-wrap:wrap;
+    display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
     padding-left:max(32px, env(safe-area-inset-left,0px));
     padding-right:max(32px, env(safe-area-inset-right,0px));
     background:var(--paper);
@@ -129,9 +127,6 @@
     animation:pop-in .3s cubic-bezier(.34,1.56,.64,1), glow-pine 2.6s ease-in-out .3s infinite;
   }
   [id]{scroll-margin-top:60px;}
-
-  /* ---------- persistent masthead ---------- */
-  .masthead{padding:28px 0 4px;}
 
   /* ---------- page panels (top-level tabs) ---------- */
   .page-panel[hidden]{display:none;}
@@ -410,7 +405,7 @@
   /* ---------- home: collage card deck ---------- */
   .landing{
     position:relative; overflow:hidden;
-    padding:clamp(12px, 2vh, 28px) 0 clamp(14px, 3vh, 40px); text-align:center;
+    padding:clamp(10px, 1.6vh, 28px) 0 clamp(16px, 4vh, 90px); text-align:center;
     background:var(--paper); /* shows while the flight frames load, and if they fail */
   }
   /* the real painted Munsiyari scene + the bird's flight path across it --
@@ -442,14 +437,14 @@
   .landing-sub{
     color:var(--ink-soft); font-size:1.02rem; margin:clamp(8px, 2vh, 16px) auto 0; line-height:1.6; max-width:52ch;
   }
-  .deck{position:relative; margin:clamp(16px, 3.5vh, 56px) auto 0; max-width:1080px; min-height:1px;}
+  .deck{position:relative; margin:clamp(14px, 3vh, 56px) auto 0; max-width:1080px; min-height:1px;}
   .deck-stickies{
     display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 18px;
   }
   .sticky{
     appearance:none; -webkit-appearance:none; cursor:pointer; text-align:left; font:inherit;
     background:var(--tint-ochre); border:2px solid var(--ink); border-radius:4px;
-    padding:9px 13px; font-family:"IBM Plex Mono", monospace; font-size:10.5px; font-weight:700;
+    padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:12px; font-weight:700;
     line-height:1.35; box-shadow:4px 5px 0 var(--ink); max-width:230px; color:var(--ink);
     transition:transform .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color:transparent;
   }
@@ -538,23 +533,24 @@
   }
   .deck-card-cap small{font-size:11.5px; color:var(--ink-soft); line-height:1.4; display:block;}
   @media (min-width:980px){
-    .deck{height:calc(380px * var(--deck-scale)); text-align:left;}
+    .deck{height:calc(410px * var(--deck-scale)); text-align:left; max-width:1120px;}
     .deck-art{
-      position:relative; height:380px;
+      position:relative; height:410px;
       transform:scale(var(--deck-scale)); transform-origin:top center;
     }
     .deck-cards{display:block;}
     .deck-stickies{display:block; margin:0;}
     .deck-card{position:absolute; max-width:none;}
-    .c-photo{left:0; top:10px; width:300px; transform:rotate(-4deg); z-index:3;}
-    .c-about{left:275px; top:64px; width:200px; transform:rotate(3deg); z-index:4;}
-    .slot-cv{position:absolute; left:450px; top:0; width:205px; z-index:5;}
-    .slot-cv .c-cv{position:static; width:100%; max-width:none; transform:rotate(-2.5deg);}
-    .c-bhupath{left:615px; top:84px; width:205px; transform:rotate(5deg); z-index:3;}
-    .c-mapping{left:838px; top:14px; width:190px; transform:rotate(-6deg); z-index:4;}
-    .sticky{position:absolute; max-width:150px; z-index:6;}
-    .s1{left:30px; top:-22px; transform:rotate(-6deg);}
-    .s2{left:625px; top:255px; transform:rotate(-4deg);}
+    .c-photo{left:0; top:6px; width:310px; transform:rotate(-5deg); z-index:3;}
+    .c-about{left:300px; top:76px; width:185px; transform:rotate(4deg); z-index:4;}
+    .c-about .deck-card-photo{height:195px;}
+    .slot-cv{position:absolute; left:462px; top:-10px; width:255px; z-index:5;}
+    .slot-cv .c-cv{position:static; width:100%; max-width:none; transform:rotate(-3deg);}
+    .c-bhupath{left:650px; top:94px; width:275px; transform:rotate(6deg); z-index:3;}
+    .c-mapping{left:880px; top:8px; width:215px; transform:rotate(-7deg); z-index:4;}
+    .sticky{position:absolute; max-width:250px; z-index:6;}
+    .s1{left:20px; top:-30px; transform:rotate(-8deg);}
+    .s2{left:718px; top:292px; transform:rotate(6deg);}
     .prop-btn{display:flex;}
     .prop-trophy{top:-36px; right:-28px; color:var(--ochre-text);}
     .prop-trophy svg{width:62px; height:62px; display:block; animation:trophyWiggle 6.5s ease-in-out infinite;}
@@ -589,16 +585,16 @@
     85%{transform:translate(-17px, -20px) rotate(-28deg); opacity:0;}
     100%{transform:translate(0,0) rotate(-4deg); opacity:0;}
   }
-  .landing-note{color:var(--ink-soft); margin-top:clamp(10px, 2.5vh, 36px); font-size:11.5px;}
+  .landing-note{color:var(--ink-soft); margin-top:clamp(8px, 2vh, 36px); font-size:11.5px;}
   /* very short viewports (e.g. a laptop's visible area once browser chrome is
      subtracted): tighten the hero's remaining spacing beyond what the vh clamps
      above reach on their own, on top of the smaller --deck-scale tier. */
   @media (max-height:700px){
-    .landing{padding:10px 0 12px;}
+    .landing{padding:8px 0 12px;}
     .landing-head .hero-kicker{margin-bottom:6px;}
     .landing-sub{margin-top:6px;}
-    .deck{margin-top:12px;}
-    .landing-note{margin-top:8px;}
+    .deck{margin-top:10px;}
+    .landing-note{margin-top:6px;}
   }
   @media (prefers-reduced-motion: reduce){
     .deck-card{transition:none;}
@@ -609,11 +605,57 @@
     .quick-link{transition:none;}
     .jump-flash{animation:none !important;}
   }
+
+  /* ---------- glass header over full-bleed photo ---------- */
+  .glass-hero{position:relative; overflow:hidden;}
+  .glass-hero-bg{position:absolute; inset:0; z-index:0;}
+  .glass-hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block;}
+  .glass-hero .graticule, .glass-hero .sitenav{position:relative; z-index:2;}
+  .glass-hero .graticule{
+    background:rgba(253,248,237,.66);
+    backdrop-filter:blur(32px) saturate(120%); -webkit-backdrop-filter:blur(32px) saturate(120%);
+  }
+  .glass-hero .graticule span:first-child{color:var(--ink);}
+  .glass-hero .sitenav{
+    background:rgba(253,248,237,.66);
+    backdrop-filter:blur(32px) saturate(120%); -webkit-backdrop-filter:blur(32px) saturate(120%);
+    border-bottom:1px solid rgba(255,255,255,.3);
+    box-shadow:0 12px 28px rgba(20,45,65,.18);
+  }
+  .glass-hero .sitenav button.page-btn{
+    background:rgba(253,248,237,.55); border-color:rgba(255,255,255,.4);
+  }
+  .glass-hero .graticule a{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px;}
+
+  .graticule-title{flex-direction:column; align-items:center; gap:6px; text-align:center; padding-block:22px;}
+  .masthead-name{
+    font-family:"Fraunces", Georgia, serif; font-weight:700;
+    font-size:clamp(22px, 2.4vw, 30px); letter-spacing:.01em;
+    color:var(--ink); text-transform:none;
+  }
+  .masthead-contact{font-size:12px; letter-spacing:.04em;}
+  .glass-hero .masthead-contact a{color:var(--ink-soft); font-weight:600;}
+
+  .masthead-corner{
+    position:absolute; top:14px; right:max(20px, env(safe-area-inset-right,0px)); z-index:3;
+    font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.03em;
+    color:var(--ink-soft);
+  }
+  .masthead-corner a{color:var(--ink-soft);}
+  @media (max-width:700px){ .masthead-corner{display:none;} }
+
+  .research-tagline{
+    max-width:1180px; margin:0 auto; padding:26px 32px 34px; text-align:center;
+    font-family:"IBM Plex Mono", monospace; font-size:12.5px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft);
+  }
 </style>
 
-<div class="graticule">
-  <span>30°N, 80°E &middot; Kumaon Himalayas</span>
-  <span>Research Portfolio</span>
+<div class="glass-hero">
+<div class="glass-hero-bg" aria-hidden="true"><img class="glass-hero-img" src="bird-flight-01.jpg" alt=""></div>
+<div class="graticule graticule-title">
+  <span class="masthead-name">Lavanya Gupta &middot; Geographer</span>
+  <span class="masthead-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener" style="white-space:nowrap;">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></span>
 </div>
 
 <nav class="sitenav">
@@ -624,11 +666,7 @@
   <button type="button" class="page-btn" data-page="maps">Mapping &amp; Cartography</button>
 </nav>
 
-<div class="wrap">
-  <div class="masthead">
-    <span class="hero-kicker">Lavanya Gupta &middot; Geographer</span>
-  </div>
-
+</div><!-- /.glass-hero -->
   <div class="page-panel" data-page="home">
   <section class="landing" id="home">
     <div class="flight-bg" aria-hidden="true">
@@ -1175,7 +1213,7 @@
         <div class="slides">
 
           <article class="slide is-active" data-slide="0">
-            <div class="card-fig"><img src="arunachal-pradesh-districts.png" alt="Decadal land-use change map of the Third Mumbai / Karnala-Sai-Chirner New Town, 2009 to 2026, showing agriculture-to-built-up conversion, forest loss, and stable mangrove cover."></div>
+            <div class="card-fig"><img src="lulc-third-mumbai.png" alt="Decadal land-use change map of the Third Mumbai / Karnala-Sai-Chirner New Town, 2009 to 2026, showing agriculture-to-built-up conversion, forest loss, and stable mangrove cover."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 01/08</span><span class="kind research">Research</span></div>
               <h3>Decadal Change: Third Mumbai / KSC New Town</h3>
@@ -1186,7 +1224,7 @@
           </article>
 
           <article class="slide" data-slide="1">
-            <div class="card-fig"><img src="assault-cases-choropleth.png" alt="Choropleth map of educational priority zones in Madhya Pradesh, highlighting Alirajpur, Jhabua and Barwani districts with an inset locator panel."></div>
+            <div class="card-fig"><img src="mp-education-priority-zones.png" alt="Choropleth map of educational priority zones in Madhya Pradesh, highlighting Alirajpur, Jhabua and Barwani districts with an inset locator panel."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 02/08</span><span class="kind research">Research</span></div>
               <h3>Educational Priority Zones: Madhya Pradesh</h3>
@@ -1207,7 +1245,7 @@
           </article>
 
           <article class="slide" data-slide="3">
-            <div class="card-fig"><img src="lulc-third-mumbai.png" alt="Network analysis map of NH67 near Atmakur showing graduated travel-time bands from accident sites to the nearest hospital."></div>
+            <div class="card-fig"><img src="nh67-accident-response.png" alt="Network analysis map of NH67 near Atmakur showing graduated travel-time bands from accident sites to the nearest hospital."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 04/08</span><span class="kind research">Research</span></div>
               <h3>Accident Proximity &amp; Network Analysis: NH67, Atmakur</h3>
@@ -1217,7 +1255,7 @@
           </article>
 
           <article class="slide" data-slide="4">
-            <div class="card-fig"><img src="mp-education-priority-zones.png" alt="Route map of the 144 kilometre fieldwork journey from Haldwani through Almora and Bageshwar to Munsiyari in the Kumaon Himalayas."></div>
+            <div class="card-fig"><img src="munsiyari-fieldwork-route.png" alt="Route map of the 144 kilometre fieldwork journey from Haldwani through Almora and Bageshwar to Munsiyari in the Kumaon Himalayas."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 05/08</span><span class="kind fieldwork">Fieldwork</span></div>
               <h3>Study Area: Kumaon Himalayas Research Route</h3>
@@ -1227,7 +1265,7 @@
           </article>
 
           <article class="slide" data-slide="5">
-            <div class="card-fig"><img src="mumbai-airport-flow-map.png" alt="Three-panel map of Arunachal Pradesh separating upper and lower border districts with a national locator panel."></div>
+            <div class="card-fig"><img src="arunachal-pradesh-districts.png" alt="Three-panel map of Arunachal Pradesh separating upper and lower border districts with a national locator panel."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 06/08</span><span class="kind teaching">Teaching</span></div>
               <h3>Arunachal Pradesh: Upper &amp; Lower Border Districts</h3>
@@ -1237,7 +1275,7 @@
           </article>
 
           <article class="slide" data-slide="6">
-            <div class="card-fig"><img src="munsiyari-fieldwork-route.png" alt="Flow map of hourly airport traffic from Mumbai to major Indian cities using directional lines and graduated point symbols."></div>
+            <div class="card-fig"><img src="mumbai-airport-flow-map.png" alt="Flow map of hourly airport traffic from Mumbai to major Indian cities using directional lines and graduated point symbols."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 07/08</span><span class="kind research">Methods</span></div>
               <h3>Airport Traffic Flow: Mumbai Air Connectivity</h3>
@@ -1247,7 +1285,7 @@
           </article>
 
           <article class="slide" data-slide="7">
-            <div class="card-fig"><img src="nh67-accident-response.png" alt="Five-class choropleth map of assault cases against women per lakh population across Indian states."></div>
+            <div class="card-fig"><img src="assault-cases-choropleth.png" alt="Five-class choropleth map of assault cases against women per lakh population across Indian states."></div>
             <div class="card-body">
               <div class="card-top"><span class="sheet-no">SHEET 08/08</span><span class="kind teaching">Teaching</span></div>
               <h3>Incidences of Assaults on Women: State Choropleth</h3>
@@ -1276,10 +1314,7 @@
   </section>
   </div>
 
-  <footer>
-    <span class="mono">Lavanya Gupta &middot; Rural Development, TISS Tuljapur &middot; Regional Studies Association</span>
-    <span class="mono"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></span>
-  </footer>
+  <p class="research-tagline">Cultural &amp; creative economies &middot; mountain feminist geographies &middot; rural regeneration</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
@@ -1380,7 +1415,7 @@
   if(hasGSAP && !reduceMotion){
     var introTl = gsap.timeline({defaults:{ease:'power2.out'}});
     introTl
-      .fromTo('.masthead .hero-kicker', {opacity:0, y:-10}, {opacity:1, y:0, duration:.5})
+      .fromTo('.graticule-title', {opacity:0, y:-10}, {opacity:1, y:0, duration:.5})
       .fromTo('.sitenav .page-btn', {opacity:0, y:-8}, {opacity:1, y:0, duration:.45, stagger:.05}, '-=.3')
       .fromTo('.landing-head > *', {opacity:0, y:14}, {opacity:1, y:0, duration:.5, stagger:.08}, '-=.25')
       // These cards and stickies carry their own CSS tilt (transform:rotate(...)). Animating
