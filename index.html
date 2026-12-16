@@ -39,11 +39,11 @@
        every page can reserve exactly this much clearance beneath it */
     --header-h: 164px;
   }
-  @media (max-height:1000px){ :root{ --deck-scale: 0.88; } }
-  @media (max-height:900px){ :root{ --deck-scale: 0.76; } }
-  @media (max-height:820px){ :root{ --deck-scale: 0.60; } }
-  @media (max-height:760px){ :root{ --deck-scale: 0.50; } }
-  @media (max-height:700px){ :root{ --deck-scale: 0.42; } }
+  @media (max-height:1000px){ :root{ --deck-scale: 0.95; --header-h: 148px; } }
+  @media (max-height:900px){ :root{ --deck-scale: 0.86; --header-h: 141px; } }
+  @media (max-height:820px){ :root{ --deck-scale: 0.67; --header-h: 137px; } }
+  @media (max-height:760px){ :root{ --deck-scale: 0.60; --header-h: 112px; } }
+  @media (max-height:700px){ :root{ --deck-scale: 0.50; --header-h: 107px; } }
   /* Dark mode intentionally removed -- the site always renders in this one palette,
      regardless of the visitor's system theme. */
   @keyframes pop-in{
@@ -598,6 +598,32 @@
     .landing-sub{margin-top:6px;}
     .deck{margin-top:10px;}
     .landing-note{margin-top:6px;}
+  }
+  /* shrink the floating header itself at tight viewport heights, in step with
+     --header-h above, so the clearance every page reserves for it shrinks too */
+  @media (max-height:1000px){
+    .graticule-title{padding-block:14px; gap:4px;}
+    .masthead-name{font-size:clamp(18px, 2vw, 24px);}
+    .sitenav a, .sitenav button.page-btn{padding:8px 14px; margin:5px 0; font-size:12.5px;}
+  }
+  @media (max-height:900px){
+    .graticule-title{padding-block:8px; gap:2px;}
+    .masthead-name{font-size:16px;}
+    .masthead-contact{font-size:10.5px;}
+    .sitenav a, .sitenav button.page-btn{padding:6px 12px; margin:4px 0; font-size:11.5px;}
+  }
+  @media (max-height:820px){
+    .graticule-title{padding-block:5px;}
+    .sitenav a, .sitenav button.page-btn{padding:5px 11px; margin:3px 0;}
+  }
+  @media (max-height:760px){
+    .graticule-title{padding-block:3px;}
+    .masthead-contact{display:none;}
+    .sitenav a, .sitenav button.page-btn{padding:4px 10px; margin:2px 0;}
+  }
+  @media (max-height:700px){
+    .graticule-title{padding-block:2px;}
+    .sitenav a, .sitenav button.page-btn{padding:3px 9px; margin:1px 0; font-size:11px;}
   }
   @media (prefers-reduced-motion: reduce){
     .deck-card{transition:none;}
