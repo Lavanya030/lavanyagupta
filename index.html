@@ -50,14 +50,18 @@
     --deck-spread: min(calc(var(--deck-spread-w) * var(--deck-spread-h)), var(--deck-spread-cap));
     /* rendered height of the absolutely-positioned name+nav bar, measured so
        every page can reserve exactly this much clearance beneath it */
-    --header-h: 164px;
+    /* the merged masthead (name+contact plus the hamburger icon, no permanent
+       nav row beneath it) is shorter and far less sensitive to viewport height
+       than the old two-bar header was -- it only drops a tier once the contact
+       line itself hides at --header-h's own max-height:760px breakpoint below */
+    --header-h: 104px;
     --tagline-pad-t: 26px; --tagline-pad-b: 34px;
   }
-  @media (max-height:1000px){ :root{ --deck-top: 0.9; --deck-spread-h: 1.05; --header-h: 148px; } }
-  @media (max-height:900px){ :root{ --deck-top: 0.65; --deck-spread-h: 1.15; --header-h: 141px; --tagline-pad-t: 8px; --tagline-pad-b: 10px; } }
-  @media (max-height:820px){ :root{ --deck-top: 0.4; --deck-spread-h: 1.35; --header-h: 137px; --tagline-pad-t: 4px; --tagline-pad-b: 6px; } }
-  @media (max-height:760px){ :root{ --deck-top: 0.32; --deck-spread-h: 1.45; --header-h: 112px; --tagline-pad-t: 3px; --tagline-pad-b: 4px; } }
-  @media (max-height:700px){ :root{ --deck-top: 0.24; --deck-spread-h: 1.55; --header-h: 102px; --tagline-pad-t: 1px; --tagline-pad-b: 1px; } }
+  @media (max-height:1000px){ :root{ --deck-top: 0.9; --deck-spread-h: 1.05; } }
+  @media (max-height:900px){ :root{ --deck-top: 0.65; --deck-spread-h: 1.15; --tagline-pad-t: 8px; --tagline-pad-b: 10px; } }
+  @media (max-height:820px){ :root{ --deck-top: 0.4; --deck-spread-h: 1.35; --tagline-pad-t: 4px; --tagline-pad-b: 6px; } }
+  @media (max-height:760px){ :root{ --deck-top: 0.32; --deck-spread-h: 1.45; --header-h: 83px; --tagline-pad-t: 3px; --tagline-pad-b: 4px; } }
+  @media (max-height:700px){ :root{ --deck-top: 0.24; --deck-spread-h: 1.55; --header-h: 83px; --tagline-pad-t: 1px; --tagline-pad-b: 1px; } }
   @media (min-width:1366px){ :root{ --deck-spread-w: 1.0; --deck-spread-cap: 1.2; } }
   @media (min-width:1536px){ :root{ --deck-spread-w: 1.04; --deck-spread-cap: 1.3; } }
   @media (min-width:1600px){ :root{ --deck-spread-w: 1.07; --deck-spread-cap: 1.38; } }
@@ -121,21 +125,25 @@
   }
   .graticule span:first-child{color:var(--ink);}
 
-  /* ---------- site nav ---------- */
+  /* ---------- site nav: a dropdown opened by the hamburger in the masthead,
+     not a permanently-visible second bar -- so its buttons always render at
+     their one normal size, regardless of how tight the masthead itself gets. ---------- */
   .sitenav{
-    position:sticky; top:0; z-index:20;
-    display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
-    padding-left:max(32px, env(safe-area-inset-left,0px));
-    padding-right:max(32px, env(safe-area-inset-right,0px));
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
+    position:absolute; top:100%; right:0; z-index:25;
+    display:none; flex-direction:column; gap:8px;
+    margin-top:10px; padding:14px;
+    border-radius:12px;
+    min-width:240px;
+    background:var(--paper); border:1px solid var(--line);
+    box-shadow:0 14px 32px rgba(20,45,65,.18);
   }
+  .sitenav.open{display:flex;}
   .sitenav a, .sitenav button.page-btn{
     font-family:"IBM Plex Mono", monospace;
     font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
     color:var(--ink-soft); text-decoration:none;
     padding:12px 18px;
-    margin:8px 0;
+    margin:0;
     border-radius:6px;
     white-space:nowrap;
     background:var(--paper-raised); border:1px solid var(--line);
@@ -412,10 +420,6 @@
       padding-right:max(20px, env(safe-area-inset-right,0px));
       flex-direction:column; align-items:flex-start; gap:4px;
     }
-    .sitenav{
-      padding-left:max(20px, env(safe-area-inset-left,0px));
-      padding-right:max(20px, env(safe-area-inset-right,0px));
-    }
     .cv-grid{grid-template-columns:1fr;}
     .cv-grid .cv-block:nth-child(odd):not(.span-2){padding-right:0; border-right:none;}
     .cv-grid .cv-block:nth-child(even):not(.span-2){padding-left:0;}
@@ -619,27 +623,22 @@
   @media (max-height:1000px){
     .graticule-title{padding-block:14px; gap:4px;}
     .masthead-name{font-size:clamp(18px, 2vw, 24px);}
-    .sitenav a, .sitenav button.page-btn{padding:8px 14px; margin:5px 0; font-size:12.5px;}
   }
   @media (max-height:900px){
     .graticule-title{padding-block:8px; gap:2px;}
     .masthead-name{font-size:16px;}
     .masthead-contact{font-size:10.5px;}
-    .sitenav a, .sitenav button.page-btn{padding:6px 12px; margin:4px 0; font-size:11.5px;}
   }
   @media (max-height:820px){
     .graticule-title{padding-block:5px;}
-    .sitenav a, .sitenav button.page-btn{padding:5px 11px; margin:3px 0;}
   }
   @media (max-height:760px){
     .graticule-title{padding-block:3px;}
     .masthead-contact{display:none;}
-    .sitenav a, .sitenav button.page-btn{padding:4px 10px; margin:2px 0;}
   }
   @media (max-height:700px){
     .graticule-title{padding-block:0px; gap:0px;}
     .masthead-name{font-size:13px;}
-    .sitenav a, .sitenav button.page-btn{padding:2px 7px; margin:0; font-size:10px;}
   }
   @media (prefers-reduced-motion: reduce){
     .deck-card{transition:none;}
@@ -656,24 +655,24 @@
      hero photo on Home, and a plain panel on every other page (which add
      matching top clearance below so their content isn't hidden underneath). */
   .glass-hero{position:absolute; top:0; left:0; right:0; z-index:20;}
-  .glass-hero .graticule, .glass-hero .sitenav{position:relative; z-index:2;}
+  .glass-hero .graticule{position:relative; z-index:2;}
   .glass-hero .graticule{
     background:rgba(253,248,237,.66);
     backdrop-filter:blur(32px) saturate(120%); -webkit-backdrop-filter:blur(32px) saturate(120%);
   }
   .glass-hero .graticule span:first-child{color:var(--ink);}
   .glass-hero .sitenav{
-    background:rgba(253,248,237,.66);
+    background:rgba(253,248,237,.92);
     backdrop-filter:blur(32px) saturate(120%); -webkit-backdrop-filter:blur(32px) saturate(120%);
-    border-bottom:1px solid rgba(255,255,255,.3);
-    box-shadow:0 12px 28px rgba(20,45,65,.18);
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 14px 32px rgba(20,45,65,.22);
   }
   .glass-hero .sitenav button.page-btn{
     background:rgba(253,248,237,.55); border-color:rgba(255,255,255,.4);
   }
   .glass-hero .graticule a{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px;}
 
-  .graticule-title{flex-direction:column; align-items:center; gap:6px; text-align:center; padding-block:22px;}
+  .graticule-title{position:relative; flex-direction:column; align-items:center; gap:6px; text-align:center; padding-block:22px;}
   .masthead-name{
     font-family:"Fraunces", Georgia, serif; font-weight:700;
     font-size:clamp(22px, 2.4vw, 30px); letter-spacing:.01em;
@@ -681,6 +680,19 @@
   }
   .masthead-contact{font-size:12px; letter-spacing:.04em;}
   .glass-hero .masthead-contact a{color:var(--ink-soft); font-weight:600;}
+
+  /* ---------- hamburger toggle for the nav dropdown ---------- */
+  .nav-toggle{
+    position:absolute; top:50%; right:max(20px, env(safe-area-inset-right,0px)); transform:translateY(-50%);
+    z-index:3;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    width:38px; height:38px; padding:0;
+    border-radius:8px; border:1px solid var(--line); background:var(--paper-raised);
+    cursor:pointer;
+  }
+  .nav-toggle span{width:18px; height:2px; background:var(--ink); border-radius:1px;}
+  .nav-toggle:hover{border-color:var(--pine-soft);}
+  .glass-hero .nav-toggle{background:rgba(253,248,237,.7); border-color:rgba(255,255,255,.4);}
 
   .masthead-corner{
     position:absolute; top:14px; right:max(20px, env(safe-area-inset-right,0px)); z-index:3;
@@ -699,17 +711,20 @@
 
 <div class="glass-hero">
 <div class="graticule graticule-title">
+  <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open navigation menu">
+    <span></span><span></span><span></span>
+  </button>
   <span class="masthead-name">Lavanya Gupta &middot; Geographer</span>
   <span class="masthead-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener" style="white-space:nowrap;">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></span>
-</div>
 
-<nav class="sitenav">
-  <button type="button" class="page-btn current" data-page="home">Home</button>
-  <button type="button" class="page-btn" data-page="about">About</button>
-  <button type="button" class="page-btn" data-page="cvtabs">CV &amp; Editorial Service</button>
-  <button type="button" class="page-btn" data-page="bhupath">BhuPath</button>
-  <button type="button" class="page-btn" data-page="maps">Mapping &amp; Cartography</button>
-</nav>
+  <nav class="sitenav" id="sitenav">
+    <button type="button" class="page-btn current" data-page="home">Home</button>
+    <button type="button" class="page-btn" data-page="about">About</button>
+    <button type="button" class="page-btn" data-page="cvtabs">CV &amp; Editorial Service</button>
+    <button type="button" class="page-btn" data-page="bhupath">BhuPath</button>
+    <button type="button" class="page-btn" data-page="maps">Mapping &amp; Cartography</button>
+  </nav>
+</div>
 
 </div><!-- /.glass-hero -->
   <div class="page-panel" data-page="home">
@@ -718,7 +733,6 @@
       <img class="flight-frame" id="flightFrame" src="bird-flight-01.jpg" alt="">
     </div>
     <div class="landing-head">
-      <span class="hero-kicker">Munsiyari, Uttarakhand &middot; from the field</span>
       <h2 class="landing-title">Mapping the rural as it<br>is <span class="landing-hl"><span>actually lived</span></span>, not assumed.</h2>
     </div>
 
@@ -827,6 +841,7 @@
   </div>
 
   <div class="page-panel" data-page="about" hidden>
+  <div class="wrap">
   <header class="hero">
     <h1>Cultural economies of the <em>Indian Himalaya</em></h1>
     <p class="hero-role">PhD candidate in Rural Development at the Tata Institute of Social Sciences, Tuljapur, working on cultural economies, mountain geographies, gender, and land and forest tenure in the Kumaon Himalayas, alongside a parallel practice in cartography and GIS.</p>
@@ -860,8 +875,10 @@
     </div>
   </section>
   </div>
+  </div>
 
   <div class="page-panel" data-page="cvtabs" hidden>
+  <div class="wrap">
   <div class="tabs-wrap" id="cvtabs">
     <nav class="tab-buttons" role="tablist" aria-label="Curriculum vitae and editorial service">
       <button type="button" class="tab-btn active" data-tab="cv" role="tab" aria-selected="true">Academic CV</button>
@@ -1207,8 +1224,10 @@
 
   </div>
   </div>
+  </div>
 
   <div class="page-panel" data-page="bhupath" hidden>
+  <div class="wrap">
   <section class="project" id="bhupath">
     <div class="project-head">
       <h2>BhuPath</h2>
@@ -1241,8 +1260,10 @@
     </div>
   </section>
   </div>
+  </div>
 
   <div class="page-panel" data-page="maps" hidden>
+  <div class="wrap">
   <section class="gallery" id="maps">
     <div class="gallery-head">
       <h2>Mapping &amp; cartographic work</h2>
@@ -1356,6 +1377,7 @@
       </div>
     </div>
   </section>
+  </div>
   </div>
 
   <p class="research-tagline">Cultural &amp; creative economies &middot; mountain feminist geographies &middot; rural regeneration</p>
@@ -1507,6 +1529,34 @@
   pageButtons.forEach(function(b){
     b.addEventListener('click', function(){ activatePage(b.getAttribute('data-page')); });
   });
+
+  // Hamburger toggle for the nav dropdown in the masthead -- opens on click,
+  // closes on an outside click, Escape, or picking any nav button inside it.
+  var navToggle = document.getElementById('navToggle');
+  var sitenav = document.getElementById('sitenav');
+  if (navToggle && sitenav){
+    function closeNav(){
+      sitenav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+    function toggleNav(){
+      var open = sitenav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+    navToggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      toggleNav();
+    });
+    sitenav.querySelectorAll('.page-btn').forEach(function(b){
+      b.addEventListener('click', closeNav);
+    });
+    document.addEventListener('click', function(e){
+      if (!sitenav.contains(e.target) && e.target !== navToggle) closeNav();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeNav();
+    });
+  }
 
   // Buttons that jump straight to a specific heading inside the CV & Editorial page
   // (the desktop trophy/papers corner badges, the mobile "Jump straight to" row, and the
