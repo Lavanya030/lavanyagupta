@@ -433,19 +433,32 @@
     padding:clamp(10px, 1.6vh, 28px) 0 clamp(16px, 4vh, 90px); text-align:center;
     background:var(--paper); /* shows while the flight frames load, and if they fail */
   }
-  /* the real painted Munsiyari scene + the bird's flight path across it --
-     an actual photographed/painted sequence, not a CSS approximation */
+  /* the painted Munsiyari backdrop -- a static image now, with the bird as
+     its own separate layer flying over it (see .flight-bird below), instead
+     of the old setup where each of 16 frames baked the scene and the bird
+     together into one image. */
   .flight-bg{position:absolute; inset:0; z-index:0;}
   .flight-frame{
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; object-position:50% 38%; display:block;
-    transition:opacity .6s ease;
   }
   .flight-bg::after{
     content:""; position:absolute; inset:0;
     /* a soft paper-colored halo behind the headline, fading out so the painting
        still shows clearly everywhere else (the deck cards, the bird's path) */
     background:radial-gradient(60% 52% at 50% 20%, rgba(247,242,232,.88) 0%, rgba(247,242,232,.52) 45%, rgba(247,242,232,0) 78%);
+  }
+  /* the bird itself: two stacked pose frames that cross-fade on every pose
+     change (a hard src swap between two similar wing silhouettes at this
+     speed reads as a flicker, not a stroke), flown along a bezier path by
+     the script near the end of the page. Sits above the deck (z-index 3)
+     so it can glide in front of the cards, but below the glass header. */
+  .flight-bird{position:absolute; width:min(15vw, 110px); aspect-ratio:1/1; z-index:4; will-change:transform; pointer-events:none;}
+  .flight-bird img{position:absolute; inset:0; width:100%; height:100%; display:block;
+    transition:opacity .16s linear;
+    filter:drop-shadow(0 9px 12px rgba(0,0,0,.20)) saturate(1.04) contrast(1.02);}
+  @media (prefers-reduced-motion: reduce){
+    .flight-bird{display:none;}
   }
   .landing-head, .deck, .quick-jump{position:relative; z-index:1;}
   .landing-head{max-width:720px; margin:var(--header-h) auto 0;}
@@ -555,6 +568,15 @@
     margin-bottom:3px;
   }
   .deck-card-cap small{font-size:11.5px; color:var(--ink-soft); line-height:1.4; display:block;}
+  /* credential tag chips -- styled as the same "sticky note" pill as .sticky
+     (solid ink outline, hard offset shadow, no blur): hang off a card's own
+     corner like the trophy/paperclip props do, not a separate floating row. */
+  .tag{
+    position:absolute; z-index:8; padding:9px 13px 8px; border-radius:4px;
+    font-size:11.5px; font-weight:700; letter-spacing:.02em; line-height:1.3; white-space:nowrap;
+    color:var(--ink); background:var(--tint-ochre); border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--ink); pointer-events:none;
+  }
   @media (min-width:980px){
     /* card positions use --deck-spread (left, horizontal, driven by available
        viewport WIDTH) and --deck-top (top, vertical stagger, driven by
@@ -565,16 +587,26 @@
     .deck-cards{display:block;}
     .deck-stickies{display:block; margin:0;}
     .deck-card{position:absolute; max-width:none;}
-    /* cards pulled in closer (left offsets compressed to ~80% of their old
-       spread) for a tighter, slightly-stacked look -- widths untouched.
-       top offsets form a smooth curve, deepest at the center (CV card). */
-    .c-photo{left:0; top:calc(7px * var(--deck-top)); width:297px; transform:rotate(-5deg); z-index:1;}
-    .c-about{left:calc(240px * var(--deck-spread)); top:calc(56px * var(--deck-top)); width:177px; transform:rotate(4deg); z-index:2;}
+    /* geometry re-tuned to the approved hero mockup's fan arrangement --
+       horizontal offsets converted from its percent-of-deck scale onto this
+       scale's own 0..744px span (same reference the deck's own max-width
+       formula is built on), vertical offsets switched from top- to
+       bottom-anchored to match. Still scaled by --deck-spread/--deck-top so
+       the no-overflow/no-shrink-below-0.85 guarantees aren't lost -- only
+       the offsets, rotation and z-order changed, not how they respond. */
+    .c-photo{left:calc(31px * var(--deck-spread)); bottom:calc(10px * var(--deck-top)); width:297px; transform:rotate(-9deg); z-index:1;}
+    /* same wrapper pattern as .slot-cv below: the card's tag needs to hang
+       outside its own box, but .deck-card has overflow:hidden (for the
+       photo's rounded corners), which clips any child trying to overhang
+       an edge -- so the tag has to be a sibling in an unclipped wrapper,
+       not a descendant of the card itself. */
+    .slot-about{position:absolute; left:calc(196px * var(--deck-spread)); bottom:calc(12px * var(--deck-top)); width:177px; z-index:2;}
+    .slot-about .c-about{position:static; width:100%; max-width:none; transform:rotate(-4deg);}
     .c-about .deck-card-photo{height:195px;}
-    .slot-cv{position:absolute; left:calc(370px * var(--deck-spread)); top:calc(72px * var(--deck-top)); width:246px; z-index:4;}
-    .slot-cv .c-cv{position:static; width:100%; max-width:none; transform:rotate(-3deg);}
-    .c-bhupath{left:calc(560px * var(--deck-spread)); top:calc(56px * var(--deck-top)); width:263px; transform:rotate(6deg); z-index:3;}
-    .c-mapping{left:calc(744px * var(--deck-spread)); top:calc(7px * var(--deck-top)); width:205px; transform:rotate(-7deg); z-index:5;}
+    .slot-cv{position:absolute; left:calc(506px * var(--deck-spread)); bottom:calc(26px * var(--deck-top)); width:246px; z-index:5;}
+    .slot-cv .c-cv{position:static; width:100%; max-width:none; transform:rotate(-2deg);}
+    .c-bhupath{left:calc(310px * var(--deck-spread)); bottom:calc(50px * var(--deck-top)); width:263px; transform:rotate(3deg); z-index:3;}
+    .c-mapping{left:calc(744px * var(--deck-spread)); bottom:calc(0px * var(--deck-top)); width:205px; transform:rotate(7deg); z-index:4;}
     .sticky{position:absolute; max-width:250px; z-index:6;}
     .s1{left:calc(20px * var(--deck-spread)); top:calc(-29px * var(--deck-top)); transform:rotate(-8deg);}
     .s2{left:calc(628px * var(--deck-spread)); top:calc(254px * max(var(--deck-top), 0.9)); transform:rotate(6deg);}
@@ -587,6 +619,26 @@
       transform-origin:50% 12%; animation:papersSway 4.6s ease-in-out infinite;
     }
     .prop-papers .paper-fall{transform-origin:22% 40%; animation:paperDrop 5.5s ease-in infinite;}
+
+    /* tags hang off the BOTTOM corners (props already own the top corners),
+       entirely clear of the card's own border -- unlike the mockup's first
+       pass, which hung them at bottom:-18px and let them graze the card's
+       last line of text at 1366px width, -26px clears the border with room
+       to spare so there's no overlap at any width.
+       About's tag hangs bottom-LEFT, not top-right/top-left: each card is
+       its own stacking context (position:absolute + z-index), so a z-index
+       on a tag only ever wins against its own card's siblings, never
+       against a neighboring card with a higher z-index than its parent.
+       BhuPath (z3) sits to About's right and outranks it (z2), so any
+       corner reaching that far right renders stuck underneath BhuPath
+       however high the tag's own z-index is set, and the card text's
+       nowrap width reaches further right than expected even hanging off
+       the top-left. Photo, on About's left and below, has a lower
+       z-index (z1), so bottom-left is the one direction About (and
+       anything inside it) can safely sit on top of. */
+    .slot-about .tag-convenor{bottom:-18px; left:-10px; transform:rotate(-6deg);}
+    .tag-award{bottom:-26px; left:2%; transform:rotate(-5deg);}
+    .tag-speaker{bottom:-26px; right:2%; transform:rotate(4deg);}
 
     .prop-hint-label{
       position:absolute; left:50%; bottom:-26px; transform:translateX(-50%);
@@ -611,6 +663,66 @@
     60%{transform:translate(-13px, -15px) rotate(-22deg); opacity:1;}
     85%{transform:translate(-17px, -20px) rotate(-28deg); opacity:0;}
     100%{transform:translate(0,0) rotate(-4deg); opacity:0;}
+  }
+  /* narrow screens: square "small window" tiles instead of the flex-wrap
+     strip -- a 2-column grid of equal squares, matching the approved hero
+     mockup. Munsiyari/Fieldwork gets the same photo treatment as About/
+     BhuPath/Mapping here (it already carries a real photo on the live
+     site, unlike the mockup's text-only version, so it gets the same
+     has-media scrim rather than being left blank). */
+  @media (max-width:860px){
+    .deck{width:auto; max-width:440px; height:auto; margin:16px auto 0;}
+    /* direct grid children are a mix of plain .deck-card buttons (Photo,
+       BhuPath, Mapping) and .card-slot wrapper divs (About, CV -- needed on
+       desktop so their tags/props can hang outside the card's own
+       overflow:hidden box); both need to become the square grid cell here,
+       with the card inside a wrapper simply filling it. */
+    .deck-cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;}
+    /* box-sizing:border-box kept strictly inside this query -- applying it to
+       the shared base .deck-card rule once shrank every desktop card ~15%. */
+    .deck-card, .card-slot{
+      position:relative; width:auto; max-width:none;
+      aspect-ratio:1/1; overflow:hidden; box-sizing:border-box;
+    }
+    .deck-card{display:flex; flex-direction:column; transform:none !important;}
+    .card-slot .deck-card{position:absolute; inset:0; aspect-ratio:auto;}
+    .deck-card:hover, .deck-card:focus-visible{transform:none !important; box-shadow:6px 7px 0 var(--ink);}
+    .deck-card-photo, .map-preview{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+    /* at ~165px square, object-fit:cover only ever shows a thin, heavily-
+       cropped slice of the source photo -- not enough height for it to read
+       as a real preview, so it's flattened to a quiet textured backdrop
+       (darkened + blurred) and the card's own label is what actually reads. */
+    .deck-card:has(.deck-card-photo)::after, .deck-card:has(.map-preview)::after{
+      content:""; position:absolute; inset:0; z-index:1; background:rgba(18,14,9,.72);
+    }
+    .deck-card:has(.deck-card-photo) .deck-card-photo, .deck-card:has(.map-preview) .map-preview{
+      filter:blur(3px) brightness(.6) saturate(.75);
+    }
+    .deck-card-cap{position:relative; z-index:2; margin-top:auto; padding:9px;}
+    .deck-card-cap b{font-size:13px; margin-bottom:2px;}
+    .deck-card-cap small{font-size:10px; line-height:1.2;}
+    .deck-card:has(.deck-card-photo) .deck-card-cap b, .deck-card:has(.map-preview) .deck-card-cap b{
+      color:#fffdf6; text-shadow:0 2px 10px rgba(0,0,0,.4);
+    }
+    .deck-card:has(.deck-card-photo) .deck-card-cap small, .deck-card:has(.map-preview) .deck-card-cap small{
+      color:#f3dfa8;
+    }
+    .map-badge{display:none;}
+    /* the CV square carries two icons, two tags, a heading and a subtitle --
+       the one card with real compaction work needed at this size. */
+    .c-cv .deck-card-ph{width:28px; height:28px; margin:8px 0 0 8px;}
+    .c-cv .deck-card-ph svg{width:18px; height:18px;}
+    .prop-trophy{top:4px !important; right:4px !important;}
+    .prop-trophy svg{width:20px; height:20px;}
+    .prop-papers{top:4px !important; left:4px !important;}
+    .prop-papers svg{width:18px; height:20px;}
+    /* no room for a third line under each icon at this size; the hint
+       labels still show in full on the desktop fan layout. */
+    .prop-hint-label{display:none;}
+    .tag{font-size:7.5px !important; padding:3px 6px 2px !important;}
+    .slot-about .tag-convenor{top:4px !important; right:4px !important;}
+    .tag-award{bottom:4px !important; left:4px !important;}
+    .tag-speaker{bottom:4px !important; right:4px !important;}
   }
   .landing-note{color:var(--ink-soft); margin-top:clamp(8px, 2vh, 36px); font-size:11.5px;}
   /* very short viewports (e.g. a laptop's visible area once browser chrome is
@@ -743,8 +855,11 @@
   <div class="page-panel" data-page="home">
   <section class="landing" id="home">
     <div class="flight-bg" aria-hidden="true">
-      <img class="flight-frame" id="flightFrameA" src="bird-flight-01.jpg" alt="">
-      <img class="flight-frame" id="flightFrameB" src="bird-flight-01.jpg" alt="" style="opacity:0;">
+      <img class="flight-frame" src="background.jpg" alt="">
+    </div>
+    <div class="flight-bird" id="flightBird" aria-hidden="true">
+      <img id="flightBirdA" src="pose_01.png" alt="" style="opacity:1">
+      <img id="flightBirdB" src="pose_01.png" alt="" style="opacity:0">
     </div>
     <div class="landing-head">
       <h2 class="landing-title">Mapping the rural as it<br>is <span class="landing-hl"><span>actually lived</span></span>, not assumed.</h2>
@@ -761,10 +876,13 @@
           <img class="deck-card-photo" src="munsiyari-view.jpg" width="1600" height="1200" loading="eager" fetchpriority="high" decoding="async" alt="A hillside view in Munsiyari: a yellow house with a staircase, a hand-painted bird mural, snow-capped Himalayan peaks, and trees framing the hillside.">
           <div class="deck-card-cap"><b>Munsiyari, Kumaon</b><small>Fieldwork site</small></div>
         </div>
-        <button type="button" class="page-btn deck-card c-about" data-page="about">
-          <img class="deck-card-photo" src="lavanya-about.jpg" style="object-position:50% 22%;" alt="Illustrated portrait of Lavanya Gupta.">
-          <span class="deck-card-cap"><b>About</b><small>Research focus &amp; bio</small></span>
-        </button>
+        <div class="card-slot slot-about">
+          <button type="button" class="page-btn deck-card c-about" data-page="about">
+            <img class="deck-card-photo" src="lavanya-about.jpg" style="object-position:50% 22%;" alt="Illustrated portrait of Lavanya Gupta.">
+            <span class="deck-card-cap"><b>About</b><small>Research focus &amp; bio</small></span>
+          </button>
+          <span class="tag tag-convenor mono" aria-hidden="true">RSA Program Convenor</span>
+        </div>
         <div class="card-slot slot-cv">
           <button type="button" class="page-btn deck-card c-cv" data-page="cvtabs">
             <span class="deck-card-ph" style="background:var(--tint-ochre);" aria-hidden="true">
@@ -800,6 +918,8 @@
             </svg>
             <span class="prop-hint-label" aria-hidden="true">Publications &rarr;</span>
           </button>
+          <span class="tag tag-award mono" aria-hidden="true">Creative Logo Award AAG</span>
+          <span class="tag tag-speaker mono" aria-hidden="true">Speaker</span>
         </div>
         <button type="button" class="page-btn deck-card c-bhupath" data-page="bhupath">
           <img class="deck-card-photo" src="bhupath-preview.jpg" style="object-position:50% 14%;" alt="BhuPath app homepage: a living repository and route-map into the research world.">
@@ -1669,53 +1789,68 @@
 
 <script>
 (function(){
-  // the bird's real painted flight path across the Munsiyari scene -- a 16-frame
-  // sequence (every frame genuinely differs; checked), not a CSS/code-drawn animation.
-  var frames = [
-    "bird-flight-01.jpg","bird-flight-02.jpg","bird-flight-03.jpg","bird-flight-04.jpg","bird-flight-05.jpg",
-    "bird-flight-06.jpg","bird-flight-07.jpg","bird-flight-08.jpg","bird-flight-09.jpg","bird-flight-10.jpg",
-    "bird-flight-11.jpg","bird-flight-12.jpg","bird-flight-13.jpg","bird-flight-14.jpg","bird-flight-15.jpg",
-    "bird-flight-16.jpg"
+  // the bird flies a looping bezier path over the static background.jpg,
+  // swapping between 6 hand-painted wing poses as it goes -- replaces the
+  // old 16-full-frame baked-together sequence (removed) with two separate
+  // layers: one static backdrop, one small bird flown and posed by code.
+  var stage = document.getElementById('home');
+  var bird = document.getElementById('flightBird');
+  var birdA = document.getElementById('flightBirdA');
+  var birdB = document.getElementById('flightBirdB');
+  if(!stage || !bird || !birdA || !birdB) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var SEG_POSES = [
+    { poses: ['pose_01.png','pose_02.png','pose_05.png'], weights: [0.30, 0.16, 0.54] },
+    { poses: ['pose_03.png','pose_04.png','pose_06.png'], weights: [0.12, 0.42, 0.46] },
+    { poses: ['pose_02.png','pose_03.png','pose_01.png'], weights: [0.18, 0.14, 0.68] }
   ];
-  var imgA = document.getElementById('flightFrameA');
-  var imgB = document.getElementById('flightFrameB');
-  if(!imgA || !imgB) return;
-  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SEG_MS = 4000, DIP_AMOUNT = 9;
+  var P0 = { x: -25, y: 2 }, P1 = { x: 135, y: 50 }, BULGE = 16;
+  var dx0 = P1.x-P0.x, dy0 = P1.y-P0.y, len0 = Math.hypot(dx0,dy0) || 1;
+  var nx = -dy0/len0, ny = dx0/len0;
+  var mx = (P0.x+P1.x)/2, my = (P0.y+P1.y)/2;
+  var Pc = { x: mx+nx*BULGE, y: my+ny*BULGE };
+  function bezier(t){ var u=1-t; return { x:u*u*P0.x+2*u*t*Pc.x+t*t*P1.x, y:u*u*P0.y+2*u*t*Pc.y+t*t*P1.y }; }
+  function bezierTangentDeg(t){ var u=1-t; var dx=2*u*(Pc.x-P0.x)+2*t*(P1.x-Pc.x); var dy=2*u*(Pc.y-P0.y)+2*t*(P1.y-Pc.y); return Math.atan2(dy,dx)*180/Math.PI; }
+  function easeInOut(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
 
-  // preload every frame so swapping src never flickers mid-sequence
-  var preloaded = frames.map(function(src){ var im = new Image(); im.src = src; return im; });
+  var allPoses = [];
+  SEG_POSES.forEach(function(s){ allPoses = allPoses.concat(s.poses); });
+  allPoses.forEach(function(src){ var im = new Image(); im.src = src; });
 
-  if(reduceMotion){
-    imgA.src = frames[7]; // hold on a clear mid-flight frame, wings spread
-    return;
+  var activeIsA = true, currentSrc = 'pose_01.png';
+  function setFrame(frameSrc){
+    if(frameSrc === currentSrc) return;
+    currentSrc = frameSrc;
+    var incoming = activeIsA ? birdB : birdA, outgoing = activeIsA ? birdA : birdB;
+    incoming.src = frameSrc;
+    incoming.style.opacity = 1;
+    outgoing.style.opacity = 0;
+    activeIsA = !activeIsA;
   }
-
-  // plays forward only (1 -> last); at the loop seam it crossfades the
-  // stacked second image back onto frame 1 instead of reversing or
-  // hard-cutting, so the flight always reads as continuing forward, in a
-  // circle, never rewinding.
-  var active = imgA, hidden = imgB, i = 0;
-  function step(){
-    active.src = frames[i];
-    i++;
-    if(i < frames.length){
-      setTimeout(step, 110);
-      return;
-    }
-    hidden.src = frames[0];
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        hidden.style.opacity = '1';
-        active.style.opacity = '0';
-      });
-    });
-    setTimeout(function(){
-      var tmp = active; active = hidden; hidden = tmp;
-      i = 1; // frame 0 is already showing, via the crossfade
-      setTimeout(step, 110);
-    }, 650); // just past the .6s CSS opacity transition
+  function setPose(t, frameSrc, extraDip){
+    var pos = bezier(t); var rawTilt = bezierTangentDeg(t); var tiltDeg = Math.max(-10, Math.min(16, rawTilt*0.45));
+    var y = pos.y + (extraDip || 0); var rect = stage.getBoundingClientRect();
+    var px = (pos.x/100)*rect.width, py = (y/100)*rect.height;
+    bird.style.transform = 'translate(' + px + 'px, ' + py + 'px) rotate(' + tiltDeg + 'deg)';
+    if(frameSrc) setFrame(frameSrc);
   }
-  setTimeout(step, 600); // first flight shortly after the page settles
+  var seg = 0, segStart = null;
+  function loop(ts){
+    if(segStart === null) segStart = ts;
+    var elapsed = ts-segStart, segT = Math.min(1, elapsed/SEG_MS);
+    var curT = (seg+easeInOut(segT))/3;
+    var dip = (seg===1) ? Math.sin(segT*Math.PI)*DIP_AMOUNT : 0;
+    var cfg = SEG_POSES[seg], poses = cfg.poses, weights = cfg.weights;
+    var acc = 0, poseIdx = poses.length-1;
+    for(var i=0;i<weights.length;i++){ acc+=weights[i]; if(segT<acc){ poseIdx=i; break; } }
+    setPose(curT, poses[poseIdx], dip);
+    if(segT>=1){ seg=(seg+1)%3; segStart=ts; }
+    requestAnimationFrame(loop);
+  }
+  setPose(0, SEG_POSES[0].poses[0], 0);
+  requestAnimationFrame(loop);
 })();
 </script>
 
