@@ -706,6 +706,20 @@
   .masthead-corner a{color:var(--ink-soft);}
   @media (max-width:700px){ .masthead-corner{display:none;} }
 
+  .inline-page-link{
+    appearance:none; -webkit-appearance:none; background:none; border:0; padding:0; margin:0;
+    font:inherit; color:var(--pine-soft); cursor:pointer; text-decoration:underline; text-underline-offset:2px;
+    display:inline;
+  }
+  .inline-page-link:hover{color:var(--pine);}
+
+  .cv-simple-list li.lead{
+    font-weight:600; color:var(--ink);
+    border-left:3px solid var(--ochre-fill);
+    padding-left:11px; margin-left:-14px;
+  }
+  .cv-simple-list li.lead .yr{color:var(--ochre-text);}
+
 </style>
 
 <div class="glass-hero">
@@ -852,7 +866,7 @@
       <span class="bio-label">About</span>
       <p>Lavanya's doctoral research examines cultural entrepreneurship and rural regeneration in Munsiyari, a high-altitude town in Uttarakhand's Pithoragarh district on the India&ndash;China border. Her thesis draws on geographic and archival methods, combining GIS with historical census records and internet archives to work through questions of cultural landscape and rural definition in the Indian Himalayan context.</p>
       <p>She holds a BA and MA in Geography from the University of Lucknow and an M.Phil from TISS Mumbai. Her undergraduate degree paired Geography with Ancient History, an early combination that still shapes her interest in deep-time cultural landscapes. She also designed and taught a QGIS course at the graduate level at TISS.</p>
-      <p>Beyond the thesis, her cartographic work spans policy-facing thematic mapping, historical spatial narrative, and network analysis, produced for research, publication, and teaching. She serves as Blog Editor and a Co-opted Board Member of the Regional Studies Association, volunteers in building out RSA India's network and activities, and is confirmed eligible for the RSA Fellowship Research Grant Scheme (FeRSA).</p>
+      <p>Beyond the thesis, her cartographic work spans policy-facing thematic mapping, historical spatial narrative, and network analysis, produced for research, publication, and teaching. She serves as Blog Editor and a Co-opted Board Member of the Regional Studies Association, convenes RSA India's network and activities, and is confirmed eligible for the RSA Fellowship Research Grant Scheme (FeRSA).</p>
     </div>
     <div class="facts">
       <div class="facts-block">
@@ -897,7 +911,7 @@
       <ul class="roles">
         <li>Fellow, Regional Studies Association (2026)</li>
         <li>Blog Editor &amp; Co-opted Board Member, RSA</li>
-        <li>Volunteer, RSA India Network &amp; Activities</li>
+        <li>Convener, RSA India Network &amp; Activities</li>
         <li>Eligible, FeRSA Research Grant Scheme</li>
       </ul>
     </div>
@@ -993,7 +1007,9 @@
           <div class="cv-entry-title">Fellow &amp; Co-opted Board Member, Regional Studies Association (UK)</div>
           <div class="cv-entry-meta">2023&ndash;Present</div>
           <ul class="cv-sub">
-            <li>Holds a governance seat at an international learned society, serving on its publication committee and annual general meetings and helping steer editorial and engagement strategy</li>
+            <li>Holds a governance seat on the Association's publication committee and attends its annual general meetings, helping steer editorial and engagement strategy</li>
+            <li>Shapes editorial strategy and content direction for the RSA Blog, staying versed in the committee's wider work on journal publishing, ethics and editorial policy</li>
+            <li>Brings perspective grounded in Global South scholarship and community-focused research</li>
           </ul>
         </div>
         <div class="cv-entry">
@@ -1001,22 +1017,6 @@
           <div class="cv-entry-meta">2026&ndash;Present</div>
           <ul class="cv-sub">
             <li>Supports the journal's review process and the development of early-career authors across countries</li>
-          </ul>
-        </div>
-        <div class="cv-entry">
-          <div class="cv-entry-title">Forthcoming Keynote Panelist, AAG Annual Meeting, New York</div>
-          <div class="cv-entry-meta">2027</div>
-          <ul class="cv-sub">
-            <li>&ldquo;Rural Development in the 21st Century,&rdquo; a keynote panel alongside Michael Woods, Aberystwyth University</li>
-          </ul>
-        </div>
-        <div class="cv-entry">
-          <div class="cv-entry-title">Co-opted Board Member, Regional Studies Association (UK)</div>
-          <div class="cv-entry-meta">2023&ndash;Present</div>
-          <ul class="cv-sub">
-            <li>A co-opted voice in the Association's annual general meetings and publication committee</li>
-            <li>Shapes editorial strategy and content direction for the RSA Blog, while staying versed in the committee's wider work on journal publishing processes, ethics and editorial policy</li>
-            <li>Provides insights grounded in Global South scholarship and community-focused research</li>
           </ul>
         </div>
       </div>
@@ -1029,7 +1029,7 @@
       <h2>Curriculum vitae</h2>
       <span class="mono">Updated 2026</span>
     </div>
-    <p class="cv-intro">Research interests, publications, teaching and research experience, service, and training, drawn from her full CV.</p>
+    <p class="cv-intro">Research interests, publications, teaching and research experience, service, and training, drawn from her full CV. Her cartographic work, including narrative and historical pieces such as <i>Battle of Clocks: the Historical Geography of IST</i>, is gathered on the <button type="button" class="page-btn inline-page-link" data-page="maps">Mapping &amp; Cartography</button> tab.</p>
     <div class="chips">
       <span class="chip">Cultural economies &amp; entrepreneurship</span>
       <span class="chip">Rural regeneration &amp; mountain geographies</span>
@@ -1158,7 +1158,7 @@
       <div class="cv-block">
         <h3>Invited lectures</h3>
         <ul class="cv-simple-list">
-          <li><span class="yr">2027</span>&ldquo;Rural Development in the 21st Century&rdquo; (keynote panel, with Michael Woods, Aberystwyth University) &middot; AAG Annual Meeting, New York</li>
+          <li class="lead"><span class="yr">2027</span>&ldquo;Rural Development in the 21st Century&rdquo; (keynote panel, with Michael Woods, Aberystwyth University) &middot; AAG Annual Meeting, New York</li>
           <li><span class="yr">2026</span>Invited Speaker, &ldquo;Anatomy of a Research Session&rdquo; &middot; English Researchers&rsquo; Collective (Eng Res Co), Jamia Millia Islamia (Online), 16 October 2026</li>
           <li><span class="yr">2025</span>Writing an Academic Blog: Avenue for Easy, Accessible and Diverse Knowledge Sharing &middot; RSA Webinar</li>
           <li><span class="yr">2025</span>From Blogs to Papers: Ethical and Engaged Writing &middot; Manipal University Jaipur</li>
@@ -1214,8 +1214,12 @@
           <div class="cv-entry-meta" style="font-size:.92rem; line-height:1.6;">Regional Studies Association &middot; American Association of Geographers &middot; International Geographical Union &middot; Australia India Institute &middot; Ad Hoc Group 03: Food Culture and Society, ISS</div>
         </div>
         <div class="cv-entry">
-          <div class="cv-entry-title" style="font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:6px;">Technical skills</div>
-          <div class="cv-entry-meta" style="font-size:.92rem; line-height:1.6;">QGIS, ArcGIS, Python, Google Earth Engine (GEE) &middot; Atlas.ti, Dedoose &middot; Zotero, Mendeley &middot; WordPress, Substack &middot; Canva, HTML</div>
+          <div class="cv-entry-title" style="font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:6px;">GIS &amp; analysis tools</div>
+          <div class="cv-entry-meta" style="font-size:.92rem; line-height:1.6;">QGIS, ArcGIS, Python, Google Earth Engine (GEE) &middot; Atlas.ti, Dedoose &middot; Zotero, Mendeley</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title" style="font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:6px;">Design &amp; publishing tools</div>
+          <div class="cv-entry-meta" style="font-size:.92rem; line-height:1.6;">WordPress, Substack, Canva, HTML</div>
         </div>
       </div>
 
