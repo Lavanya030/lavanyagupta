@@ -427,12 +427,20 @@
   }
 
   /* ---------- home: collage card deck ---------- */
+  /* hero-only palette/type, matching the approved mockup's own isolated
+     system exactly -- scoped to .landing (via a local redeclaration of the
+     shared tokens) rather than changed site-wide, since every other page
+     (About/CV/BhuPath/Mapping) still reads off the site's own established
+     palette and type system. Nothing outside Home is affected. */
   .landing{
+    --paper:#f4ecd8; --paper2:#efe3c6; --ink:#2b2318; --accent:#b5652e; --accent2:#8a6d3b;
+    color:var(--ink); font-family:Georgia, "Times New Roman", serif;
     position:relative; overflow:hidden;
     min-height:100vh;
     padding:clamp(10px, 1.6vh, 28px) 0 clamp(16px, 4vh, 90px); text-align:center;
-    background:var(--paper); /* shows while the flight frames load, and if they fail */
+    background:#11181f; /* shows while the flight frame loads, and if it fails */
   }
+  .landing-title{font-family:Georgia, "Times New Roman", serif;}
   /* the painted Munsiyari backdrop -- a static image now, with the bird as
      its own separate layer flying over it (see .flight-bird below), instead
      of the old setup where each of 16 frames baked the scene and the bird
@@ -441,19 +449,20 @@
   .flight-frame{
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; object-position:50% 38%; display:block;
+    filter:brightness(.90) saturate(.95);
   }
   .flight-bg::after{
     content:""; position:absolute; inset:0;
     /* a soft paper-colored halo behind the headline, fading out so the painting
        still shows clearly everywhere else (the deck cards, the bird's path) */
-    background:radial-gradient(60% 52% at 50% 20%, rgba(247,242,232,.88) 0%, rgba(247,242,232,.52) 45%, rgba(247,242,232,0) 78%);
+    background:radial-gradient(60% 52% at 50% 20%, rgba(244,236,216,.88) 0%, rgba(244,236,216,.52) 45%, rgba(244,236,216,0) 78%);
   }
   /* the bird itself: two stacked pose frames that cross-fade on every pose
      change (a hard src swap between two similar wing silhouettes at this
      speed reads as a flicker, not a stroke), flown along a bezier path by
      the script near the end of the page. Sits above the deck (z-index 3)
      so it can glide in front of the cards, but below the glass header. */
-  .flight-bird{position:absolute; width:min(15vw, 110px); aspect-ratio:1/1; z-index:4; will-change:transform; pointer-events:none;}
+  .flight-bird{position:absolute; width:15%; aspect-ratio:1/1; z-index:4; will-change:transform; pointer-events:none;}
   .flight-bird img{position:absolute; inset:0; width:100%; height:100%; display:block;
     transition:opacity .16s linear;
     filter:drop-shadow(0 9px 12px rgba(0,0,0,.20)) saturate(1.04) contrast(1.02);}
@@ -564,7 +573,7 @@
   }
   .deck-card-cap{display:block; padding:12px 14px 14px;}
   .deck-card-cap b{
-    display:block; font-family:"Fraunces", serif; font-weight:600; font-size:17px;
+    display:block; font-family:Georgia, "Times New Roman", serif; font-weight:600; font-size:17px;
     margin-bottom:3px;
   }
   .deck-card-cap small{font-size:11.5px; color:var(--ink-soft); line-height:1.4; display:block;}
@@ -609,13 +618,19 @@
     .c-mapping{left:calc(744px * var(--deck-spread)); bottom:calc(0px * var(--deck-top)); width:205px; transform:rotate(7deg); z-index:4;}
     .sticky{position:absolute; max-width:250px; z-index:6;}
     .s1{left:calc(20px * var(--deck-spread)); top:calc(-29px * var(--deck-top)); transform:rotate(-8deg);}
-    .s2{left:calc(628px * var(--deck-spread)); top:calc(254px * max(var(--deck-top), 0.9)); transform:rotate(6deg);}
+    /* re-anchored above the deck, near BhuPath's new position, the same way
+       s1 sits above the deck near Photo -- its old offset (628px/254px) was
+       tuned for the pre-mockup geometry, where BhuPath sat further right;
+       left in place after the card repositioning above, it drifted onto
+       the CV card's own text instead (s2's z-index of 6 is higher than
+       any card's, so it was rendering on top of, not beside, CV's text). */
+    .s2{left:calc(280px * var(--deck-spread)); top:calc(-34px * var(--deck-top)); transform:rotate(6deg);}
     .prop-btn{display:flex;}
-    .prop-trophy{top:-36px; right:-28px; color:var(--ochre-text);}
-    .prop-trophy svg{width:62px; height:62px; display:block; animation:trophyWiggle 6.5s ease-in-out infinite;}
-    .prop-papers{top:-34px; left:2px; overflow:visible;}
+    .prop-trophy{top:-34px; right:-14px; color:var(--ochre-text);}
+    .prop-trophy svg{width:60px; height:60px; display:block; animation:trophyWiggle 6.5s ease-in-out infinite;}
+    .prop-papers{top:-36px; left:0; overflow:visible;}
     .prop-papers svg{
-      width:58px; height:64px; display:block; overflow:visible; filter:drop-shadow(2px 3px 0 var(--ink));
+      width:54px; height:60px; display:block; overflow:visible; filter:drop-shadow(2px 3px 0 var(--ink));
       transform-origin:50% 12%; animation:papersSway 4.6s ease-in-out infinite;
     }
     .prop-papers .paper-fall{transform-origin:22% 40%; animation:paperDrop 5.5s ease-in infinite;}
@@ -637,8 +652,13 @@
        z-index (z1), so bottom-left is the one direction About (and
        anything inside it) can safely sit on top of. */
     .slot-about .tag-convenor{bottom:-18px; left:-10px; transform:rotate(-6deg);}
-    .tag-award{bottom:-26px; left:2%; transform:rotate(-5deg);}
-    .tag-speaker{bottom:-26px; right:2%; transform:rotate(4deg);}
+    /* the CV card's own two tags are smaller and tucked tighter than the
+       default tag size (used by About's) -- two tags plus the trophy and
+       paperclip already share this one card's corners, so they read as
+       pinned-on details, not another full-size sticker competing for room. */
+    .tag-award, .tag-speaker{font-size:8.5px; padding:6px 9px 5px;}
+    .tag-award{bottom:-25px; left:2%; transform:rotate(-5deg);}
+    .tag-speaker{bottom:-25px; right:2%; transform:rotate(4deg);}
 
     .prop-hint-label{
       position:absolute; left:50%; bottom:-26px; transform:translateX(-50%);
@@ -711,7 +731,26 @@
     /* the CV square carries two icons, two tags, a heading and a subtitle --
        the one card with real compaction work needed at this size. */
     .c-cv .deck-card-ph{width:28px; height:28px; margin:8px 0 0 8px;}
+    /* the subtitle text spans the full card width on one line; the two tags
+       below only cover their own corners, leaving a gap where the line's
+       middle (part of "Peer Review") shows through between them -- the tags
+       already state the same facts, so hide the subtitle here only. */
+    .c-cv .deck-card-cap small{display:none;}
+    /* with the subtitle hidden above, the cap box shrinks and the heading
+       drops down into the same bottom:4px band the tags occupy -- pad the
+       cap so the heading clears the tags' top edge instead of sitting
+       behind them. */
+    .c-cv .deck-card-cap{padding-bottom:24px;}
     .c-cv .deck-card-ph svg{width:18px; height:18px;}
+    /* .prop-btn is display:none by default and only switched on again for
+       the desktop fan layout (min-width:980px) -- without re-enabling it
+       here too, the trophy/paperclip are invisible at this breakpoint
+       entirely, not just unstyled. */
+    /* the button's own box (72x72, for a comfortable desktop tap target) is
+       far bigger than the icon inside it -- left at that size, its invisible
+       edges would overlap the tags/heading in a ~165px square even once
+       shrunk to a 20px icon, so the box itself needs to shrink here too. */
+    .prop-btn{display:flex; width:26px; height:26px;}
     .prop-trophy{top:4px !important; right:4px !important;}
     .prop-trophy svg{width:20px; height:20px;}
     .prop-papers{top:4px !important; left:4px !important;}
@@ -874,12 +913,12 @@
       <div class="deck-cards">
         <div class="deck-card c-photo">
           <img class="deck-card-photo" src="munsiyari-view.jpg" width="1600" height="1200" loading="eager" fetchpriority="high" decoding="async" alt="A hillside view in Munsiyari: a yellow house with a staircase, a hand-painted bird mural, snow-capped Himalayan peaks, and trees framing the hillside.">
-          <div class="deck-card-cap"><b>Munsiyari, Kumaon</b><small>Fieldwork site</small></div>
+          <div class="deck-card-cap"><b>Munsiyari, Uttarakhand</b><small>Fieldwork site</small></div>
         </div>
         <div class="card-slot slot-about">
           <button type="button" class="page-btn deck-card c-about" data-page="about">
             <img class="deck-card-photo" src="lavanya-about.jpg" style="object-position:50% 22%;" alt="Illustrated portrait of Lavanya Gupta.">
-            <span class="deck-card-cap"><b>About</b><small>Research focus &amp; bio</small></span>
+            <span class="deck-card-cap"><b>About</b><small>Research &amp; focus</small></span>
           </button>
           <span class="tag tag-convenor mono" aria-hidden="true">RSA Program Convenor</span>
         </div>
@@ -888,7 +927,7 @@
             <span class="deck-card-ph" style="background:var(--tint-ochre);" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
             </span>
-            <span class="deck-card-cap"><b>CV &amp; Editorial</b><small>Service, publications, roles</small></span>
+            <span class="deck-card-cap"><b>CV &amp; Editorial Service</b><small>Awards &middot; Publications &middot; Peer Review</small></span>
           </button>
           <button type="button" class="prop-btn prop-trophy" data-jump="awards" title="Jump to Awards &amp; fellowships" aria-label="Jump straight to Awards and fellowships">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -937,7 +976,7 @@
             <img class="mc-slide" style="--i:7" src="mapprev-8.jpg" alt="">
             <span class="map-badge mono">08 sheets</span>
           </span>
-          <span class="deck-card-cap"><b>Mapping</b><small>GIS &amp; cartography</small></span>
+          <span class="deck-card-cap"><b>Mapping &amp; Cartography</b><small>QGIS &middot; Field maps</small></span>
         </button>
       </div>
      </div>
