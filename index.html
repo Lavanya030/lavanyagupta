@@ -428,10 +428,11 @@
     filter:brightness(.90) saturate(.95);
   }
   .flight-bg::after{
-    content:""; position:absolute; inset:0;
-    /* a soft paper-colored halo behind the headline, fading out so the painting
-       still shows clearly everywhere else (the deck cards, the bird's path) */
-    background:radial-gradient(60% 52% at 50% 20%, rgba(244,236,216,.88) 0%, rgba(244,236,216,.52) 45%, rgba(244,236,216,0) 78%);
+    content:""; position:absolute; inset:0 0 auto 0; height:40%; pointer-events:none;
+    /* dark top scrim from the approved mockup, so the identity/tagline text
+       above (now light cream-colored, not the site's own dark ink) always
+       reads clearly regardless of what's moving in the sky behind it. */
+    background:linear-gradient(to bottom, rgba(10,16,20,.42), rgba(10,16,20,0));
   }
   /* the bird itself: two stacked pose frames that cross-fade on every pose
      change (a hard src swap between two similar wing silhouettes at this
@@ -452,12 +453,27 @@
      body[data-page="home"] overrides below, which hide the shared global
      masthead's own text on this one page and shrink its reserved top
      clearance to match), matching the approved mockup's centered stack
-     directly over the photo, with no blurred panel behind it. */
-  .hero-id{margin-bottom:clamp(6px, 1.6vh, 16px);}
-  .hero-name{font-family:Georgia, "Times New Roman", serif; font-weight:700; font-size:clamp(22px, 2.6vw, 30px); color:var(--ink);}
-  .hero-role{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-top:3px;}
-  .hero-contact{font-size:12px; letter-spacing:.02em; margin-top:9px;}
-  .hero-contact a{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px;}
+     directly over the photo, with no blurred panel behind it.
+     Named .hid-* (not .hero-*) deliberately: .hero-role already belongs
+     to the About page's own intro paragraph elsewhere in this file, and
+     reusing that name clobbered it with this block's font/color rules. */
+  .hid{margin-bottom:clamp(6px, 1.6vh, 16px);}
+  /* light, cream-toned text with a dark drop shadow -- not the site's own
+     dark ink -- matching the approved mockup exactly: it's designed to
+     sit over the dark top scrim below, not the paper-colored halo an
+     earlier round used here instead. */
+  .hid-name{
+    font-family:Georgia, "Times New Roman", serif; font-weight:800; letter-spacing:.01em;
+    font-size:clamp(22px, 2.6vw, 30px); color:#fffdf6;
+    text-shadow:0 3px 18px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.55);
+  }
+  .hid-role{
+    font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:#f3e7c9; margin-top:3px; text-shadow:0 2px 10px rgba(0,0,0,.45);
+  }
+  .hid-contact{font-size:12px; letter-spacing:.02em; margin-top:9px; color:#f3e7c9; text-shadow:0 2px 8px rgba(0,0,0,.45);}
+  .hid-contact a{color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px;}
+  .hid-contact a:hover{color:#fff;}
   body[data-page="home"] .landing-head{margin-top:clamp(48px, 7vh, 76px);}
   /* the old glass-morphism masthead (blurred panel, combined "Name ·
      Role" line) is still the real masthead used by every OTHER page --
@@ -471,6 +487,7 @@
   body[data-page="home"] .glass-hero .nav-toggle{top:18px; right:18px; transform:none;}
   .landing-title{
     font-size:clamp(1.9rem, 4.6vw, 2.9rem); line-height:1.15; margin:0 auto; max-width:30ch;
+    color:#fbf6e8; text-shadow:0 2px 14px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5);
   }
   .landing-hl{position:relative; white-space:nowrap; display:inline-block;}
   .landing-hl::before{
@@ -478,7 +495,10 @@
     background:var(--tint-ochre); transform:rotate(-1.4deg); z-index:0;
     border-radius:3px 10px 3px 8px;
   }
-  .landing-hl span{position:relative; z-index:1;}
+  /* the highlight pill's own tan background is the contrast device here,
+     so this one phrase stays dark ink against it, even though the rest of
+     the headline is the light cream color the dark scrim is for. */
+  .landing-hl span{position:relative; z-index:1; color:var(--ink); text-shadow:none;}
   .deck{position:relative; margin:clamp(39px, calc(3vh + 25px), 81px) auto 0; max-width:1080px; min-height:1px;}
   @keyframes jumpFlash{
     0%{background:var(--ochre-glow); box-shadow:0 0 0 3px var(--ochre-glow);}
@@ -641,13 +661,8 @@
        z-index (z1), so bottom-left is the one direction About (and
        anything inside it) can safely sit on top of. */
     .slot-about .tag-convenor{bottom:-18px; left:-10px; transform:rotate(-6deg);}
-    /* the CV card's own two tags are smaller and tucked tighter than the
-       default tag size (used by About's) -- two tags plus the trophy and
-       paperclip already share this one card's corners, so they read as
-       pinned-on details, not another full-size sticker competing for room. */
-    .tag-award, .tag-speaker{font-size:8.5px; padding:6px 9px 5px;}
-    .tag-award{bottom:-25px; left:2%; transform:rotate(-5deg);}
-    .tag-speaker{bottom:-25px; right:2%; transform:rotate(4deg);}
+    .tag-award{bottom:-18px; left:-9%; transform:rotate(-5deg);}
+    .tag-speaker{bottom:-18px; right:-9%; transform:rotate(4deg);}
 
     .prop-hint-label{
       position:absolute; left:50%; bottom:-26px; transform:translateX(-50%);
@@ -886,10 +901,10 @@
       <img id="flightBirdB" src="pose_01.png" alt="" style="opacity:0">
     </div>
     <div class="landing-head">
-      <div class="hero-id">
-        <div class="hero-name">Lavanya Gupta</div>
-        <div class="hero-role mono">Geographer</div>
-        <div class="hero-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></div>
+      <div class="hid">
+        <div class="hid-name">Lavanya Gupta</div>
+        <div class="hid-role mono">Geographer</div>
+        <div class="hid-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></div>
       </div>
       <h2 class="landing-title">Mapping the rural as it<br>is <span class="landing-hl"><span>actually lived</span></span>, not assumed.</h2>
     </div>
