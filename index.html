@@ -416,7 +416,6 @@
     padding:clamp(10px, 1.6vh, 28px) 0 clamp(16px, 4vh, 90px); text-align:center;
     background:var(--paper); /* page background below the hero photo, e.g. behind the mobile card grid */
   }
-  .landing-title{font-family:Georgia, "Times New Roman", serif;}
   /* the painted Munsiyari backdrop -- a static image now, with the bird as
      its own separate layer flying over it (see .flight-bird below), instead
      of the old setup where each of 16 frames baked the scene and the bird
@@ -496,20 +495,11 @@
     background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; border-bottom:none;
   }
   body[data-page="home"] .glass-hero .nav-toggle{top:18px; right:18px; transform:none;}
-  .landing-title{
-    font-size:clamp(14px, 1.9vw, 22px); line-height:1.25; font-weight:600; margin:0 auto; max-width:640px;
-    color:#fbf6e8; text-shadow:0 2px 14px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5);
-  }
-  .landing-hl{position:relative; white-space:nowrap; display:inline-block;}
-  .landing-hl::before{
-    content:""; position:absolute; left:-6px; right:-7px; top:16%; bottom:4%;
-    background:var(--tint-ochre); transform:rotate(-1.4deg); z-index:0;
-    border-radius:3px 10px 3px 8px;
-  }
-  /* the highlight pill's own tan background is the contrast device here,
-     so this one phrase stays dark ink against it, even though the rest of
-     the headline is the light cream color the dark scrim is for. */
-  .landing-hl span{position:relative; z-index:1; color:var(--ink); text-shadow:none;}
+  /* copied verbatim from the approved mockup's own .tagline/.tagline h1
+     rules -- no highlight, no extra wrapper, plain text only. */
+  .tagline{margin-top:10px;}
+  .tagline h1{margin:0 auto; max-width:640px; font-size:clamp(14px,1.9vw,22px); line-height:1.25; font-weight:600;
+    color:#fbf6e8; text-shadow:0 2px 14px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5);}
   .deck{position:relative; margin:clamp(39px, calc(3vh + 25px), 81px) auto 0; max-width:1080px; min-height:1px;}
   @keyframes jumpFlash{
     0%{background:var(--ochre-glow); box-shadow:0 0 0 3px var(--ochre-glow);}
@@ -670,15 +660,46 @@
     .slot-cv .c-cv{position:static; width:100%; height:100%; max-width:none; transform:rotate(-2deg);}
     .c-bhupath{left:30%; bottom:50px; width:17%; height:70%; transform:rotate(3deg); z-index:3;}
     .c-mapping{left:72%; bottom:0; width:15%; height:82%; transform:rotate(7deg); z-index:4;}
+    /* Mapping's own text pushed clear of the thin sliver of CV (on top,
+       z5) that overlaps its left edge -- matches the mockup's own
+       .c-mapping{padding-left:46px} exactly, keeping the tight overlap
+       rhythm between the two cards without ever hiding Mapping's title. */
+    .c-mapping .deck-card-cap{padding-left:46px;}
+    /* About's title reaches far enough right to sit under BhuPath (which
+       overlaps it, z3 over z2) -- capped so it wraps a line earlier and
+       stays clear of BhuPath's edge, same fix as the mockup's own
+       .c-about .t{max-width:70px}. */
+    .c-about .deck-card-cap b{max-width:70px;}
+    /* "Munsiyari, Uttarakhand" was getting hard-clipped mid-word by the
+       card's own overflow:hidden -- capped so it wraps onto two full
+       words instead, matching the mockup's .c-photo .t{max-width:120px}. */
+    .c-photo .deck-card-cap b{max-width:120px;}
+    /* removing the CV card's old icon banner left .deck-card-cap as the
+       flex column's only child, which floats to the top by default (the
+       base .deck-card rule has no justify-content) -- the same margin-top
+       auto trick the photo cards already use to sit their own cap at the
+       bottom, scoped here instead of broadened onto every card. */
+    .c-cv .deck-card-cap{margin-top:auto;}
     .prop-btn{display:flex;}
-    .prop-trophy{top:-34px; right:-14px; color:var(--ochre-text);}
+    /* siblings of the rotated .c-cv (not its children, since .deck-card's
+       own overflow:hidden would clip them), so they don't inherit its
+       -2deg tilt for free the way the mockup's props do as plain children
+       of the same rotated .card -- rotated to match by hand instead, so
+       the props read as part of one tilted object with the card, not a
+       separate upright element merely overlapping it. */
+    .prop-trophy{top:-34px; right:-14px; color:var(--ochre-text); transform:rotate(-2deg);}
     .prop-trophy svg{width:60px; height:60px; display:block; animation:trophyWiggle 6.5s ease-in-out infinite;}
-    .prop-papers{top:-36px; left:0; overflow:visible;}
+    .prop-papers{top:-36px; left:0; overflow:visible; transform:rotate(-2deg);}
     .prop-papers svg{
       width:54px; height:60px; display:block; overflow:visible; filter:drop-shadow(2px 3px 0 var(--ink));
       transform-origin:50% 12%; animation:papersSway 4.6s ease-in-out infinite;
     }
     .prop-papers .paper-fall{transform-origin:22% 40%; animation:paperDrop 5.5s ease-in infinite;}
+    /* composes with the base rotation above -- the plain .prop-btn:hover
+       rule (scale only) would otherwise momentarily flatten the tilt on
+       hover/focus since it's a separate, equal-specificity transform. */
+    .prop-trophy:hover, .prop-trophy:focus-visible,
+    .prop-papers:hover, .prop-papers:focus-visible{transform:rotate(-2deg) scale(1.14);}
 
     /* tags hang off the BOTTOM corners (props already own the top corners),
        entirely clear of the card's own border -- unlike the mockup's first
@@ -766,16 +787,14 @@
       color:#fffdf6; text-shadow:0 2px 10px rgba(0,0,0,.4);
     }
     .map-badge{display:none;}
-    /* the CV square carries two icons, two tags, an eyebrow and a title --
+    /* the CV square carries two props, two tags, an eyebrow and a title --
        the one card with real compaction work needed at this size. */
-    .c-cv .deck-card-ph{width:28px; height:28px; margin:8px 0 0 8px;}
     /* the title now wraps onto 2 lines at this width ("Awards ·
        Publications · Peer Review" is the whole title, not a small
        subtitle) and drops far enough to sit under the tags' own bottom:4px
        band -- give this one tile's cap extra bottom padding so the title's
        second line clears the tags instead of being covered by them. */
     .c-cv .deck-card-cap{padding-bottom:28px;}
-    .c-cv .deck-card-ph svg{width:18px; height:18px;}
     /* .prop-btn is display:none by default and only switched on again for
        the desktop fan layout (min-width:980px) -- without re-enabling it
        here too, the trophy/paperclip are invisible at this breakpoint
@@ -948,7 +967,9 @@
         <div class="hid-role mono">Geographer</div>
         <div class="hid-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></div>
       </div>
-      <h2 class="landing-title">Mapping the rural as it<br>is <span class="landing-hl"><span>actually lived</span></span>, not assumed.</h2>
+      <div class="tagline">
+        <h1>Mapping the rural as it is actually lived, not assumed.</h1>
+      </div>
     </div>
 
     <div class="landing-spacer" aria-hidden="true"></div>
@@ -969,9 +990,6 @@
         </div>
         <div class="card-slot slot-cv">
           <button type="button" class="page-btn deck-card c-cv" data-page="cvtabs">
-            <span class="deck-card-ph" style="background:var(--tint-ochre);" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
-            </span>
             <span class="deck-card-cap"><span class="deck-eyebrow mono">CV &amp; Editorial Service</span><b>Awards &middot; Publications &middot; Peer Review</b></span>
           </button>
           <button type="button" class="prop-btn prop-trophy" data-jump="awards" title="Jump to Awards &amp; fellowships" aria-label="Jump straight to Awards and fellowships">
