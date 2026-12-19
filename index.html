@@ -469,14 +469,14 @@
      earlier round used here instead. */
   .hid-name{
     font-family:Georgia, "Times New Roman", serif; font-weight:800; letter-spacing:.01em;
-    font-size:clamp(28px, 4.2vw, 46px); color:#fffdf6;
+    font-size:clamp(32px, 4.8vw, 54px); color:#fffdf6;
     text-shadow:0 3px 18px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.55);
   }
   .hid-role{
-    font-size:clamp(14px, 1.6vw, 19px); font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-    color:#f3e7c9; margin-top:3px; text-shadow:0 2px 10px rgba(0,0,0,.45);
+    font-size:clamp(15px, 1.8vw, 21px); font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:#f3e7c9; margin-top:5px; text-shadow:0 2px 10px rgba(0,0,0,.45);
   }
-  .hid-contact{font-size:clamp(11px, 1.1vw, 13px); letter-spacing:.02em; margin-top:9px; color:#f3e7c9; text-shadow:0 2px 8px rgba(0,0,0,.45);}
+  .hid-contact{font-size:clamp(12px, 1.25vw, 14.5px); letter-spacing:.02em; margin-top:8px; color:#f3e7c9; text-shadow:0 2px 8px rgba(0,0,0,.45);}
   .hid-contact a{color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px;}
   .hid-contact a:hover{color:#fff;}
   /* Home's own masthead is just the hamburger now (see override below) --
@@ -498,7 +498,7 @@
   /* copied verbatim from the approved mockup's own .tagline/.tagline h1
      rules -- no highlight, no extra wrapper, plain text only. */
   .tagline{margin-top:10px;}
-  .tagline h1{margin:0 auto; max-width:640px; font-size:clamp(14px,1.9vw,22px); line-height:1.25; font-weight:600;
+  .tagline h1{margin:0 auto; max-width:720px; font-size:clamp(16px,2.15vw,25px); line-height:1.25; font-weight:600;
     color:#fbf6e8; text-shadow:0 2px 14px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5);}
   .deck{position:relative; margin:clamp(39px, calc(3vh + 25px), 81px) auto 0; max-width:1080px; min-height:1px;}
   @keyframes jumpFlash{
@@ -537,7 +537,10 @@
     display:flex; flex-wrap:wrap; justify-content:center; gap:22px 18px;
   }
   .deck-card{
-    display:flex; flex-direction:column; align-items:stretch;
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end;
+    /* explicit, not left to the global *{box-sizing:border-box} reset --
+       mandatory per the approved mockup's own .card rule. */
+    box-sizing:border-box;
     appearance:none; -webkit-appearance:none;
     background:var(--paper-raised); border:2.5px solid var(--ink);
     box-shadow:6px 7px 0 var(--ink); border-radius:8px; overflow:hidden;
@@ -612,14 +615,23 @@
        replaced, which was a fixed-number approximation and could let the
        deck's top (About's card specifically, the tallest) ride up into the
        tagline's last line on shorter/narrower windows. */
-    .landing{display:flex; flex-direction:column;}
-    .landing-head{flex:0 0 auto;}
-    .landing-spacer{flex:1 1 auto; min-height:10px;}
+    .landing{display:flex; flex-direction:column; padding-top:34px; padding-bottom:clamp(28px, 6.5vh, 64px);}
+    /* raised from the shared .landing-head,.deck,.quick-jump{z-index:1}
+       rule below to the mockup's own .head-block{z-index:7} -- 1 sat
+       below the bird (z4), so the bird could fly in front of the
+       identity text instead of staying behind it as the mockup intends. */
+    .landing-head{position:relative; z-index:7; flex:0 0 auto;}
+    /* caps how far the flexible spacer can grow on very tall screens, so
+       the deck doesn't drift too far from the headline there -- the
+       anti-overlap guarantee itself only depends on the spacer's
+       min-height floor, never its ceiling, so this can't reintroduce the
+       overlap the unbounded spacer was added to rule out. */
+    .landing-spacer{flex:1 1 auto; min-height:10px; max-height:150px;}
     /* max-width:none overrides the base rule's own max-width:1080px above
        -- without it, that still wins over the width below once the
        viewport is wide enough for 94vw to exceed 1080px, silently
        re-capping the deck 100px narrower than intended. */
-    .deck{height:clamp(190px, 30vh, 300px); text-align:left; max-width:none; width:min(94vw, 1180px); flex:0 0 auto; margin-top:0; z-index:3;}
+    .deck{height:clamp(260px, 42vh, 400px); text-align:left; max-width:none; width:min(97vw, 1400px); flex:0 0 auto; margin-top:0; z-index:3;}
     .landing-note{flex:0 0 auto;}
     .deck-art{position:relative; height:100%;}
     .deck-cards{display:block;}
@@ -628,13 +640,13 @@
        the deck's own box, bottom a fixed small px offset, height a
        percentage of the deck's own height (so cards shrink in step with the
        deck's own vh-driven clamp above, instead of a separate scale). */
-    .c-photo{left:3%; bottom:10px; width:21%; height:76%; transform:rotate(-9deg); z-index:1;}
+    .c-photo{left:2%; bottom:10px; width:23%; height:80%; transform:rotate(-9deg); z-index:1;}
     /* same wrapper pattern as .slot-cv below: the card's tag needs to hang
        outside its own box, but .deck-card has overflow:hidden (for the
        photo's rounded corners), which clips any child trying to overhang
        an edge -- so the tag has to be a sibling in an unclipped wrapper,
        not a descendant of the card itself. */
-    .slot-about{position:absolute; left:19%; bottom:12px; width:12%; height:112%; z-index:2;}
+    .slot-about{position:absolute; left:18%; bottom:12px; width:17%; height:118%; z-index:2;}
     .slot-about .c-about{position:static; width:100%; height:100%; max-width:none; transform:rotate(-4deg);}
     /* full-bleed photo + text overlaid on a bottom gradient scrim, exactly
        the mockup's .card-media/.has-media treatment -- not the two-part
@@ -660,20 +672,20 @@
     .deck-card:has(.deck-card-photo) .deck-card-cap b, .deck-card:has(.map-preview) .deck-card-cap b{
       color:#fffdf6; text-shadow:0 2px 10px rgba(0,0,0,.4);
     }
-    .slot-cv{position:absolute; left:49%; bottom:26px; width:21%; height:100%; z-index:5;}
+    .slot-cv{position:absolute; left:49%; bottom:26px; width:24%; height:104%; z-index:5;}
     .slot-cv .c-cv{position:static; width:100%; height:100%; max-width:none; transform:rotate(-2deg);}
-    .c-bhupath{left:30%; bottom:50px; width:17%; height:70%; transform:rotate(3deg); z-index:3;}
-    .c-mapping{left:72%; bottom:0; width:15%; height:82%; transform:rotate(7deg); z-index:4;}
+    .c-bhupath{left:33%; bottom:50px; width:22%; height:74%; transform:rotate(3deg); z-index:3;}
+    .c-mapping{left:70%; bottom:0; width:18%; height:86%; transform:rotate(7deg); z-index:4;}
     /* Mapping's own text pushed clear of the thin sliver of CV (on top,
        z5) that overlaps its left edge -- matches the mockup's own
-       .c-mapping{padding-left:46px} exactly, keeping the tight overlap
+       .c-mapping{padding-left:76px} exactly, keeping the tight overlap
        rhythm between the two cards without ever hiding Mapping's title. */
-    .c-mapping .deck-card-cap{padding-left:46px;}
+    .c-mapping .deck-card-cap{padding-left:76px;}
     /* About's title reaches far enough right to sit under BhuPath (which
        overlaps it, z3 over z2) -- capped so it wraps a line earlier and
        stays clear of BhuPath's edge, same fix as the mockup's own
-       .c-about .t{max-width:70px}. */
-    .c-about .deck-card-cap b{max-width:70px;}
+       .c-about .t{max-width:100px}. */
+    .c-about .deck-card-cap b{max-width:100px;}
     /* "Munsiyari, Uttarakhand" was getting hard-clipped mid-word by the
        card's own overflow:hidden -- capped so it wraps onto two full
        words instead, matching the mockup's .c-photo .t{max-width:120px}. */
@@ -720,8 +732,8 @@
        two never actually overlap on screen -- confirmed by measuring the
        rendered boxes, not by re-deriving the stacking-context rule. */
     .slot-about .tag-convenor{top:-18px; right:-18px; transform:rotate(6deg);}
-    .tag-award{bottom:-18px; left:-9%; transform:rotate(-5deg);}
-    .tag-speaker{bottom:-18px; right:-9%; transform:rotate(4deg);}
+    .tag-award{bottom:-25px; left:-9%; transform:rotate(-5deg); font-size:8.5px; padding:6px 9px 5px;}
+    .tag-speaker{bottom:-25px; right:-9%; transform:rotate(4deg); font-size:8.5px; padding:6px 9px 5px;}
 
     .prop-hint-label{
       position:absolute; left:50%; bottom:-26px; transform:translateX(-50%);
