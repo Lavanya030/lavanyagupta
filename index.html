@@ -470,17 +470,22 @@
      earlier round used here instead. */
   .hid-name{
     font-family:Georgia, "Times New Roman", serif; font-weight:800; letter-spacing:.01em;
-    font-size:clamp(22px, 2.6vw, 30px); color:#fffdf6;
+    font-size:clamp(28px, 4.2vw, 46px); color:#fffdf6;
     text-shadow:0 3px 18px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.55);
   }
   .hid-role{
-    font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    font-size:clamp(14px, 1.6vw, 19px); font-weight:700; letter-spacing:.12em; text-transform:uppercase;
     color:#f3e7c9; margin-top:3px; text-shadow:0 2px 10px rgba(0,0,0,.45);
   }
-  .hid-contact{font-size:12px; letter-spacing:.02em; margin-top:9px; color:#f3e7c9; text-shadow:0 2px 8px rgba(0,0,0,.45);}
+  .hid-contact{font-size:clamp(11px, 1.1vw, 13px); letter-spacing:.02em; margin-top:9px; color:#f3e7c9; text-shadow:0 2px 8px rgba(0,0,0,.45);}
   .hid-contact a{color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px;}
   .hid-contact a:hover{color:#fff;}
-  body[data-page="home"] .landing-head{margin-top:clamp(48px, 7vh, 76px);}
+  /* Home's own masthead is just the hamburger now (see override below) --
+     no reason left for this block to reserve the real glass masthead's
+     104px clearance, or the smaller stand-in this had instead: the mockup
+     sits the identity block right at the top, with only .landing's own
+     ~12px top padding above it. */
+  body[data-page="home"] .landing-head{margin-top:0;}
   /* the old glass-morphism masthead (blurred panel, combined "Name ·
      Role" line) is still the real masthead used by every OTHER page --
      left fully intact there. On Home specifically, hide its text and
@@ -492,7 +497,7 @@
   }
   body[data-page="home"] .glass-hero .nav-toggle{top:18px; right:18px; transform:none;}
   .landing-title{
-    font-size:clamp(1.9rem, 4.6vw, 2.9rem); line-height:1.15; margin:0 auto; max-width:30ch;
+    font-size:clamp(14px, 1.9vw, 22px); line-height:1.25; font-weight:600; margin:0 auto; max-width:640px;
     color:#fbf6e8; text-shadow:0 2px 14px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5);
   }
   .landing-hl{position:relative; white-space:nowrap; display:inline-block;}
@@ -680,18 +685,16 @@
        pass, which hung them at bottom:-18px and let them graze the card's
        last line of text at 1366px width, -26px clears the border with room
        to spare so there's no overlap at any width.
-       About's tag hangs bottom-LEFT, not top-right/top-left: each card is
-       its own stacking context (position:absolute + z-index), so a z-index
-       on a tag only ever wins against its own card's siblings, never
-       against a neighboring card with a higher z-index than its parent.
-       BhuPath (z3) sits to About's right and outranks it (z2), so any
-       corner reaching that far right renders stuck underneath BhuPath
-       however high the tag's own z-index is set, and the card text's
-       nowrap width reaches further right than expected even hanging off
-       the top-left. Photo, on About's left and below, has a lower
-       z-index (z1), so bottom-left is the one direction About (and
-       anything inside it) can safely sit on top of. */
-    .slot-about .tag-convenor{bottom:-18px; left:-10px; transform:rotate(-6deg);}
+       Matches the mockup's own .c-about .tag-convenor exactly: hangs off
+       the card's top-RIGHT corner. An earlier round moved this to
+       bottom-left instead, reasoning that BhuPath (z3) would always
+       render over anything reaching into its space from About (z2) --
+       true in general for two sibling stacking contexts, but moot here:
+       at this geometry the tag's box (anchored above the card, height
+       ~42px) sits well clear of BhuPath's top edge vertically, so the
+       two never actually overlap on screen -- confirmed by measuring the
+       rendered boxes, not by re-deriving the stacking-context rule. */
+    .slot-about .tag-convenor{top:-18px; right:-18px; transform:rotate(6deg);}
     .tag-award{bottom:-18px; left:-9%; transform:rotate(-5deg);}
     .tag-speaker{bottom:-18px; right:-9%; transform:rotate(4deg);}
 
