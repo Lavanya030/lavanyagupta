@@ -414,14 +414,20 @@
     position:relative; overflow:hidden;
     min-height:100vh;
     padding:clamp(10px, 1.6vh, 28px) 0 clamp(16px, 4vh, 90px); text-align:center;
-    background:#11181f; /* shows while the flight frame loads, and if it fails */
+    background:var(--paper); /* page background below the hero photo, e.g. behind the mobile card grid */
   }
   .landing-title{font-family:Georgia, "Times New Roman", serif;}
   /* the painted Munsiyari backdrop -- a static image now, with the bird as
      its own separate layer flying over it (see .flight-bird below), instead
      of the old setup where each of 16 frames baked the scene and the bird
-     together into one image. */
-  .flight-bg{position:absolute; inset:0; z-index:0;}
+     together into one image.
+     Capped to one viewport height (not inset:0/full .landing height): on the
+     mobile 2-column card grid, .landing's total content runs well past one
+     screen, and object-fit:cover was scaling the image to cover that entire
+     scrolled height -- cropping it down to an unrecognizable, zoomed-in
+     vertical sliver. Desktop's .landing is exactly 100vh already (content
+     fits in one screen by design), so this changes nothing there. */
+  .flight-bg{position:absolute; top:0; left:0; right:0; height:100vh; z-index:0; background:#11181f;}
   .flight-frame{
     position:absolute; inset:0; width:100%; height:100%;
     object-fit:cover; display:block;
@@ -759,7 +765,15 @@
        labels still show in full on the desktop fan layout. */
     .prop-hint-label{display:none;}
     .tag{font-size:7.5px !important; padding:3px 6px 2px !important;}
-    .slot-about .tag-convenor{top:4px !important; right:4px !important;}
+    /* bottom, not top: the desktop fan layout always hangs this tag off the
+       card's bottom edge -- it was pinned to the top-right corner here
+       instead, the one place in the whole mobile grid where a tag sits
+       above its own card rather than below it. */
+    .slot-about .tag-convenor{bottom:4px !important; left:4px !important; top:auto !important; right:auto !important;}
+    /* same clearance fix as the CV tile's own title: the tag now shares the
+       bottom edge with About's card-cap text, so it needs the matching
+       extra bottom padding to not sit over "Research & focus". */
+    .c-about .deck-card-cap{padding-bottom:22px;}
     .tag-award{bottom:4px !important; left:4px !important;}
     .tag-speaker{bottom:4px !important; right:4px !important;}
   }
