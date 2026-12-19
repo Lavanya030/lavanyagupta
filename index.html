@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><title>Lavanya Gupta</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body data-page="home"><title>Lavanya Gupta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Academic research portfolio for Lavanya Gupta, a geographer and PhD candidate studying cultural economies and rural regeneration in the Kumaon Himalayas. An editorial, map-themed site with a coordinate-readout header, serif and monospace typography, and four sections: About, an Academic CV with editorial service history, the BhuPath research-infrastructure project, and a gallery of GIS cartography.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,39 +32,15 @@
     /* a plain (non-gradient) ochre, for places -- like box-shadow -- that need a flat color */
     --ochre-glow:#f3dcc5;
     color-scheme: light;
-    /* flattens the card deck's vertical stagger on shorter viewports (cards
-       stay full size -- only how far apart they're staggered vertically
-       shrinks), so the hero fits in one screen without shrinking cards */
-    --deck-top: 1;
-    /* spreads the card deck out horizontally, using the width that's
-       otherwise wasted on either side, to compensate for a flatter
-       --deck-top on short viewports without shrinking cards. Two factors
-       multiply together: -w (how much width is actually available) and
-       -h (how much extra spread a flatter --deck-top needs to still read
-       as a fanned-out hand instead of an overlapping pile). */
-    --deck-spread-w: 1;
-    --deck-spread-h: 1;
-    /* hard ceiling per width tier below, so a flat --deck-top can't push
-       cards past the edge of a viewport that isn't wide enough for it */
-    --deck-spread-cap: 1.05;
-    --deck-spread: min(calc(var(--deck-spread-w) * var(--deck-spread-h)), var(--deck-spread-cap));
     /* rendered height of the absolutely-positioned name+nav bar, measured so
-       every page can reserve exactly this much clearance beneath it */
-    /* the merged masthead (name+contact plus the hamburger icon, no permanent
-       nav row beneath it) is shorter and far less sensitive to viewport height
-       than the old two-bar header was -- it only drops a tier once the contact
-       line itself hides at --header-h's own max-height:760px breakpoint below */
+       every page can reserve exactly this much clearance beneath it. The
+       card deck itself no longer needs a matching custom-property scale --
+       it's sized by the checklist's own clamp()/vw formulas directly, which
+       already shrink smoothly with viewport height/width on their own. */
     --header-h: 104px;
   }
-  @media (max-height:1000px){ :root{ --deck-top: 0.9; --deck-spread-h: 1.05; } }
-  @media (max-height:900px){ :root{ --deck-top: 0.65; --deck-spread-h: 1.15; } }
-  @media (max-height:820px){ :root{ --deck-top: 0.4; --deck-spread-h: 1.35; } }
-  @media (max-height:760px){ :root{ --deck-top: 0.32; --deck-spread-h: 1.45; --header-h: 83px; } }
-  @media (max-height:700px){ :root{ --deck-top: 0.24; --deck-spread-h: 1.55; --header-h: 83px; } }
-  @media (min-width:1366px){ :root{ --deck-spread-w: 1.0; --deck-spread-cap: 1.2; } }
-  @media (min-width:1536px){ :root{ --deck-spread-w: 1.04; --deck-spread-cap: 1.3; } }
-  @media (min-width:1600px){ :root{ --deck-spread-w: 1.07; --deck-spread-cap: 1.38; } }
-  @media (min-width:1900px){ :root{ --deck-spread-w: 1.12; --deck-spread-cap: 1.6; } }
+  @media (max-height:760px){ :root{ --header-h: 83px; } }
+  @media (max-height:700px){ :root{ --header-h: 83px; } }
   /* Dark mode intentionally removed -- the site always renders in this one palette,
      regardless of the visitor's system theme. */
   @keyframes pop-in{
@@ -448,7 +424,7 @@
   .flight-bg{position:absolute; inset:0; z-index:0;}
   .flight-frame{
     position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; object-position:50% 38%; display:block;
+    object-fit:cover; display:block;
     filter:brightness(.90) saturate(.95);
   }
   .flight-bg::after{
@@ -472,6 +448,27 @@
   .landing-head, .deck, .quick-jump{position:relative; z-index:1;}
   .landing-head{max-width:720px; margin:var(--header-h) auto 0;}
   .landing-head .hero-kicker{margin-bottom:clamp(8px, 2vh, 18px);}
+  /* the name/role/contact block now lives inside the hero itself (see
+     body[data-page="home"] overrides below, which hide the shared global
+     masthead's own text on this one page and shrink its reserved top
+     clearance to match), matching the approved mockup's centered stack
+     directly over the photo, with no blurred panel behind it. */
+  .hero-id{margin-bottom:clamp(6px, 1.6vh, 16px);}
+  .hero-name{font-family:Georgia, "Times New Roman", serif; font-weight:700; font-size:clamp(22px, 2.6vw, 30px); color:var(--ink);}
+  .hero-role{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-top:3px;}
+  .hero-contact{font-size:12px; letter-spacing:.02em; margin-top:9px;}
+  .hero-contact a{color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px;}
+  body[data-page="home"] .landing-head{margin-top:clamp(48px, 7vh, 76px);}
+  /* the old glass-morphism masthead (blurred panel, combined "Name ·
+     Role" line) is still the real masthead used by every OTHER page --
+     left fully intact there. On Home specifically, hide its text and
+     panel, leaving only the hamburger corner button, now pinned at the
+     exact corner offset the approved mockup specifies. */
+  body[data-page="home"] .masthead-name, body[data-page="home"] .masthead-contact{display:none;}
+  body[data-page="home"] .glass-hero .graticule{
+    background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; border-bottom:none;
+  }
+  body[data-page="home"] .glass-hero .nav-toggle{top:18px; right:18px; transform:none;}
   .landing-title{
     font-size:clamp(1.9rem, 4.6vw, 2.9rem); line-height:1.15; margin:0 auto; max-width:30ch;
   }
@@ -483,20 +480,6 @@
   }
   .landing-hl span{position:relative; z-index:1;}
   .deck{position:relative; margin:clamp(39px, calc(3vh + 25px), 81px) auto 0; max-width:1080px; min-height:1px;}
-  .deck-stickies{
-    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 18px;
-  }
-  .sticky{
-    appearance:none; -webkit-appearance:none; cursor:pointer; text-align:left; font:inherit;
-    background:var(--tint-ochre); border:2px solid var(--ink); border-radius:4px;
-    padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:12px; font-weight:700;
-    line-height:1.35; box-shadow:4px 5px 0 var(--ink); max-width:230px; color:var(--ink);
-    transition:transform .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color:transparent;
-  }
-  .sticky:hover, .sticky:focus-visible{
-    transform:translateY(-3px) rotate(0deg) !important; box-shadow:6px 8px 0 var(--ink);
-  }
-  .sticky:focus-visible{outline:2px solid var(--pine); outline-offset:2px;}
   @keyframes jumpFlash{
     0%{background:var(--ochre-glow); box-shadow:0 0 0 3px var(--ochre-glow);}
     100%{background:transparent; box-shadow:0 0 0 3px transparent;}
@@ -572,11 +555,17 @@
     padding:2px 7px; border-radius:3px; opacity:.92;
   }
   .deck-card-cap{display:block; padding:12px 14px 14px;}
+  /* small uppercase label above each card's title -- "FIELDWORK", "ABOUT",
+     etc, matching the approved mockup's eyebrow/title pairing (this
+     replaces the old title+subtitle pairing the cards used before). */
+  .deck-eyebrow{
+    display:block; font-size:10px; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--ochre-text); margin-bottom:4px;
+  }
   .deck-card-cap b{
     display:block; font-family:Georgia, "Times New Roman", serif; font-weight:600; font-size:17px;
     margin-bottom:3px;
   }
-  .deck-card-cap small{font-size:11.5px; color:var(--ink-soft); line-height:1.4; display:block;}
   /* credential tag chips -- styled as the same "sticky note" pill as .sticky
      (solid ink outline, hard offset shadow, no blur): hang off a card's own
      corner like the trophy/paperclip props do, not a separate floating row. */
@@ -591,40 +580,40 @@
        viewport WIDTH) and --deck-top (top, vertical stagger, driven by
        available viewport HEIGHT) independently -- cards' own width/height
        are never scaled, so they stay full size regardless of either. */
-    .deck{height:calc(240px + 170px * var(--deck-top)); text-align:left; max-width:calc(240px + 744px * var(--deck-spread));}
+    /* deck box itself: the checklist's own native clamp/vw formula, which
+       already scales smoothly with viewport height on its own -- no custom
+       multiplier properties needed, since every card below is sized as a
+       plain percentage of this one box. */
+    /* the standalone mockup pins the deck to the very bottom of its own
+       viewport-height stage via a flex spacer; this site's hero carries
+       extra below-deck UI the mockup doesn't (the quick-jump row's mobile-
+       only, but the "use the menu above" note stays visible here on
+       desktop too) and an established type scale that makes the identity
+       block itself taller than the mockup's own compact version -- so the
+       deck sits lower than its old vertically-centered position, closer to
+       (not pixel-identical to) the mockup's bottom anchor, while leaving
+       room for that note and keeping the zero-overflow guarantee intact. */
+    .deck{height:clamp(190px, 30vh, 300px); text-align:left; max-width:min(94vw, 1180px); width:100%; margin-top:clamp(40px, 13vh, 150px);}
     .deck-art{position:relative; height:100%;}
     .deck-cards{display:block;}
-    .deck-stickies{display:block; margin:0;}
     .deck-card{position:absolute; max-width:none;}
-    /* geometry re-tuned to the approved hero mockup's fan arrangement --
-       horizontal offsets converted from its percent-of-deck scale onto this
-       scale's own 0..744px span (same reference the deck's own max-width
-       formula is built on), vertical offsets switched from top- to
-       bottom-anchored to match. Still scaled by --deck-spread/--deck-top so
-       the no-overflow/no-shrink-below-0.85 guarantees aren't lost -- only
-       the offsets, rotation and z-order changed, not how they respond. */
-    .c-photo{left:calc(31px * var(--deck-spread)); bottom:calc(10px * var(--deck-top)); width:297px; transform:rotate(-9deg); z-index:1;}
+    /* exact fan geometry from the approved mockup: left/width percentages of
+       the deck's own box, bottom a fixed small px offset, height a
+       percentage of the deck's own height (so cards shrink in step with the
+       deck's own vh-driven clamp above, instead of a separate scale). */
+    .c-photo{left:3%; bottom:10px; width:21%; height:76%; transform:rotate(-9deg); z-index:1;}
     /* same wrapper pattern as .slot-cv below: the card's tag needs to hang
        outside its own box, but .deck-card has overflow:hidden (for the
        photo's rounded corners), which clips any child trying to overhang
        an edge -- so the tag has to be a sibling in an unclipped wrapper,
        not a descendant of the card itself. */
-    .slot-about{position:absolute; left:calc(196px * var(--deck-spread)); bottom:calc(12px * var(--deck-top)); width:177px; z-index:2;}
-    .slot-about .c-about{position:static; width:100%; max-width:none; transform:rotate(-4deg);}
-    .c-about .deck-card-photo{height:195px;}
-    .slot-cv{position:absolute; left:calc(506px * var(--deck-spread)); bottom:calc(26px * var(--deck-top)); width:246px; z-index:5;}
-    .slot-cv .c-cv{position:static; width:100%; max-width:none; transform:rotate(-2deg);}
-    .c-bhupath{left:calc(310px * var(--deck-spread)); bottom:calc(50px * var(--deck-top)); width:263px; transform:rotate(3deg); z-index:3;}
-    .c-mapping{left:calc(744px * var(--deck-spread)); bottom:calc(0px * var(--deck-top)); width:205px; transform:rotate(7deg); z-index:4;}
-    .sticky{position:absolute; max-width:250px; z-index:6;}
-    .s1{left:calc(20px * var(--deck-spread)); top:calc(-29px * var(--deck-top)); transform:rotate(-8deg);}
-    /* re-anchored above the deck, near BhuPath's new position, the same way
-       s1 sits above the deck near Photo -- its old offset (628px/254px) was
-       tuned for the pre-mockup geometry, where BhuPath sat further right;
-       left in place after the card repositioning above, it drifted onto
-       the CV card's own text instead (s2's z-index of 6 is higher than
-       any card's, so it was rendering on top of, not beside, CV's text). */
-    .s2{left:calc(280px * var(--deck-spread)); top:calc(-34px * var(--deck-top)); transform:rotate(6deg);}
+    .slot-about{position:absolute; left:19%; bottom:12px; width:12%; height:112%; z-index:2;}
+    .slot-about .c-about{position:static; width:100%; height:100%; max-width:none; transform:rotate(-4deg);}
+    .c-about .deck-card-photo{height:65%;}
+    .slot-cv{position:absolute; left:49%; bottom:26px; width:21%; height:100%; z-index:5;}
+    .slot-cv .c-cv{position:static; width:100%; height:100%; max-width:none; transform:rotate(-2deg);}
+    .c-bhupath{left:30%; bottom:50px; width:17%; height:70%; transform:rotate(3deg); z-index:3;}
+    .c-mapping{left:72%; bottom:0; width:15%; height:82%; transform:rotate(7deg); z-index:4;}
     .prop-btn{display:flex;}
     .prop-trophy{top:-34px; right:-14px; color:var(--ochre-text);}
     .prop-trophy svg{width:60px; height:60px; display:block; animation:trophyWiggle 6.5s ease-in-out infinite;}
@@ -719,28 +708,24 @@
       filter:blur(3px) brightness(.6) saturate(.75);
     }
     .deck-card-cap{position:relative; z-index:2; margin-top:auto; padding:9px;}
+    .deck-eyebrow{font-size:8.5px; margin-bottom:2px;}
     .deck-card-cap b{font-size:13px; margin-bottom:2px;}
-    .deck-card-cap small{font-size:10px; line-height:1.2;}
+    .deck-card:has(.deck-card-photo) .deck-eyebrow, .deck-card:has(.map-preview) .deck-eyebrow{
+      color:#f3dfa8;
+    }
     .deck-card:has(.deck-card-photo) .deck-card-cap b, .deck-card:has(.map-preview) .deck-card-cap b{
       color:#fffdf6; text-shadow:0 2px 10px rgba(0,0,0,.4);
     }
-    .deck-card:has(.deck-card-photo) .deck-card-cap small, .deck-card:has(.map-preview) .deck-card-cap small{
-      color:#f3dfa8;
-    }
     .map-badge{display:none;}
-    /* the CV square carries two icons, two tags, a heading and a subtitle --
+    /* the CV square carries two icons, two tags, an eyebrow and a title --
        the one card with real compaction work needed at this size. */
     .c-cv .deck-card-ph{width:28px; height:28px; margin:8px 0 0 8px;}
-    /* the subtitle text spans the full card width on one line; the two tags
-       below only cover their own corners, leaving a gap where the line's
-       middle (part of "Peer Review") shows through between them -- the tags
-       already state the same facts, so hide the subtitle here only. */
-    .c-cv .deck-card-cap small{display:none;}
-    /* with the subtitle hidden above, the cap box shrinks and the heading
-       drops down into the same bottom:4px band the tags occupy -- pad the
-       cap so the heading clears the tags' top edge instead of sitting
-       behind them. */
-    .c-cv .deck-card-cap{padding-bottom:24px;}
+    /* the title now wraps onto 2 lines at this width ("Awards ·
+       Publications · Peer Review" is the whole title, not a small
+       subtitle) and drops far enough to sit under the tags' own bottom:4px
+       band -- give this one tile's cap extra bottom padding so the title's
+       second line clears the tags instead of being covered by them. */
+    .c-cv .deck-card-cap{padding-bottom:28px;}
     .c-cv .deck-card-ph svg{width:18px; height:18px;}
     /* .prop-btn is display:none by default and only switched on again for
        the desktop fan layout (min-width:980px) -- without re-enabling it
@@ -901,24 +886,25 @@
       <img id="flightBirdB" src="pose_01.png" alt="" style="opacity:0">
     </div>
     <div class="landing-head">
+      <div class="hero-id">
+        <div class="hero-name">Lavanya Gupta</div>
+        <div class="hero-role mono">Geographer</div>
+        <div class="hero-contact"><a href="mailto:lavanyagu9ta01@gmail.com">lavanyagu9ta01@gmail.com</a> &middot; <a href="https://orcid.org/0000-0001-7755-6021" target="_blank" rel="noopener">ORCID 0000&#8209;0001&#8209;7755&#8209;6021</a></div>
+      </div>
       <h2 class="landing-title">Mapping the rural as it<br>is <span class="landing-hl"><span>actually lived</span></span>, not assumed.</h2>
     </div>
 
     <div class="deck">
      <div class="deck-art">
-      <div class="deck-stickies">
-        <button type="button" class="sticky s1" data-jump="awards" title="Jump to Awards &amp; fellowships">RSA Fellow 2026</button>
-        <button type="button" class="sticky s2 page-btn" data-page="bhupath" title="Open the BhuPath page">Building BhuPath &mdash; a free guide for early&#8209;career researchers</button>
-      </div>
       <div class="deck-cards">
         <div class="deck-card c-photo">
           <img class="deck-card-photo" src="munsiyari-view.jpg" width="1600" height="1200" loading="eager" fetchpriority="high" decoding="async" alt="A hillside view in Munsiyari: a yellow house with a staircase, a hand-painted bird mural, snow-capped Himalayan peaks, and trees framing the hillside.">
-          <div class="deck-card-cap"><b>Munsiyari, Uttarakhand</b><small>Fieldwork site</small></div>
+          <div class="deck-card-cap"><span class="deck-eyebrow mono">Fieldwork</span><b>Munsiyari, Uttarakhand</b></div>
         </div>
         <div class="card-slot slot-about">
           <button type="button" class="page-btn deck-card c-about" data-page="about">
             <img class="deck-card-photo" src="lavanya-about.jpg" style="object-position:50% 22%;" alt="Illustrated portrait of Lavanya Gupta.">
-            <span class="deck-card-cap"><b>About</b><small>Research &amp; focus</small></span>
+            <span class="deck-card-cap"><span class="deck-eyebrow mono">About</span><b>Research &amp; focus</b></span>
           </button>
           <span class="tag tag-convenor mono" aria-hidden="true">RSA Program Convenor</span>
         </div>
@@ -927,7 +913,7 @@
             <span class="deck-card-ph" style="background:var(--tint-ochre);" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
             </span>
-            <span class="deck-card-cap"><b>CV &amp; Editorial Service</b><small>Awards &middot; Publications &middot; Peer Review</small></span>
+            <span class="deck-card-cap"><span class="deck-eyebrow mono">CV &amp; Editorial Service</span><b>Awards &middot; Publications &middot; Peer Review</b></span>
           </button>
           <button type="button" class="prop-btn prop-trophy" data-jump="awards" title="Jump to Awards &amp; fellowships" aria-label="Jump straight to Awards and fellowships">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -962,7 +948,7 @@
         </div>
         <button type="button" class="page-btn deck-card c-bhupath" data-page="bhupath">
           <img class="deck-card-photo" src="bhupath-preview.jpg" style="object-position:50% 14%;" alt="BhuPath app homepage: a living repository and route-map into the research world.">
-          <span class="deck-card-cap"><b>BhuPath</b><small>In development</small></span>
+          <span class="deck-card-cap"><span class="deck-eyebrow mono">BhuPath</span><b>In development</b></span>
         </button>
         <button type="button" class="page-btn deck-card c-mapping" data-page="maps">
           <span class="deck-card-ph map-preview" style="background:var(--tint-slate);" aria-hidden="true">
@@ -976,7 +962,7 @@
             <img class="mc-slide" style="--i:7" src="mapprev-8.jpg" alt="">
             <span class="map-badge mono">08 sheets</span>
           </span>
-          <span class="deck-card-cap"><b>Mapping &amp; Cartography</b><small>QGIS &middot; Field maps</small></span>
+          <span class="deck-card-cap"><span class="deck-eyebrow mono">Mapping &amp; Cartography</span><b>QGIS &middot; Field maps</b></span>
         </button>
       </div>
      </div>
@@ -1662,6 +1648,7 @@
   var helpers = window.__gsapHelpers || {};
   var revealChildren = helpers.revealChildren || function(){};
   function activatePage(name){
+    document.body.dataset.page = name;
     pagePanels.forEach(function(p){
       var on = p.getAttribute('data-page') === name;
       var wasOn = !p.hidden;
