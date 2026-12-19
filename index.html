@@ -615,7 +615,11 @@
     .landing{display:flex; flex-direction:column;}
     .landing-head{flex:0 0 auto;}
     .landing-spacer{flex:1 1 auto; min-height:10px;}
-    .deck{height:clamp(190px, 30vh, 300px); text-align:left; max-width:min(94vw, 1180px); width:100%; flex:0 0 auto; margin-top:0;}
+    /* max-width:none overrides the base rule's own max-width:1080px above
+       -- without it, that still wins over the width below once the
+       viewport is wide enough for 94vw to exceed 1080px, silently
+       re-capping the deck 100px narrower than intended. */
+    .deck{height:clamp(190px, 30vh, 300px); text-align:left; max-width:none; width:min(94vw, 1180px); flex:0 0 auto; margin-top:0; z-index:3;}
     .landing-note{flex:0 0 auto;}
     .deck-art{position:relative; height:100%;}
     .deck-cards{display:block;}
