@@ -610,16 +610,18 @@
        already scales smoothly with viewport height on its own -- no custom
        multiplier properties needed, since every card below is sized as a
        plain percentage of this one box. */
-    /* the standalone mockup pins the deck to the very bottom of its own
-       viewport-height stage via a flex spacer; this site's hero carries
-       extra below-deck UI the mockup doesn't (the quick-jump row's mobile-
-       only, but the "use the menu above" note stays visible here on
-       desktop too) and an established type scale that makes the identity
-       block itself taller than the mockup's own compact version -- so the
-       deck sits lower than its old vertically-centered position, closer to
-       (not pixel-identical to) the mockup's bottom anchor, while leaving
-       room for that note and keeping the zero-overflow guarantee intact. */
-    .deck{height:clamp(190px, 30vh, 300px); text-align:left; max-width:min(94vw, 1180px); width:100%; margin-top:clamp(40px, 13vh, 150px);}
+    /* the mockup's own layout: identity+tagline flow at the top, the deck
+       flows at the bottom, with a flexible spacer absorbing whatever space
+       is left between them -- this guarantees they can never overlap at
+       any viewport height, instead of the fixed clamp() margin this
+       replaced, which was a fixed-number approximation and could let the
+       deck's top (About's card specifically, the tallest) ride up into the
+       tagline's last line on shorter/narrower windows. */
+    .landing{display:flex; flex-direction:column;}
+    .landing-head{flex:0 0 auto;}
+    .landing-spacer{flex:1 1 auto; min-height:10px;}
+    .deck{height:clamp(190px, 30vh, 300px); text-align:left; max-width:min(94vw, 1180px); width:100%; flex:0 0 auto; margin-top:0;}
+    .landing-note{flex:0 0 auto;}
     .deck-art{position:relative; height:100%;}
     .deck-cards{display:block;}
     .deck-card{position:absolute; max-width:none;}
@@ -635,7 +637,30 @@
        not a descendant of the card itself. */
     .slot-about{position:absolute; left:19%; bottom:12px; width:12%; height:112%; z-index:2;}
     .slot-about .c-about{position:static; width:100%; height:100%; max-width:none; transform:rotate(-4deg);}
-    .c-about .deck-card-photo{height:65%;}
+    /* full-bleed photo + text overlaid on a bottom gradient scrim, exactly
+       the mockup's .card-media/.has-media treatment -- not the two-part
+       "photo on top, cream caption strip below" layout this had drifted to,
+       which only the mobile breakpoint actually matched until now. Applies
+       to every photo-bearing card (Fieldwork/About/BhuPath/Mapping) via the
+       same :has() selector the mobile rule already uses, just without
+       mobile's extra blur+flatten (there's enough height here for the
+       photo itself to read, unlike a ~165px mobile tile). */
+    .deck-card-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;}
+    /* overrides the base .deck-card-ph.map-preview{height:150px} rule --
+       matched on specificity (two classes), not just nested in this
+       media query, so it has to repeat both classes to win. */
+    .deck-card-ph.map-preview{position:absolute; inset:0; width:100%; height:100%; padding:0;}
+    .deck-card:has(.deck-card-photo)::after, .deck-card:has(.map-preview)::after{
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:linear-gradient(to top, rgba(18,14,9,.82) 0%, rgba(18,14,9,.42) 42%, rgba(18,14,9,0) 68%);
+    }
+    .deck-card:has(.deck-card-photo) .deck-card-cap, .deck-card:has(.map-preview) .deck-card-cap{
+      position:relative; z-index:2; margin-top:auto;
+    }
+    .deck-card:has(.deck-card-photo) .deck-eyebrow, .deck-card:has(.map-preview) .deck-eyebrow{color:#f3dfa8;}
+    .deck-card:has(.deck-card-photo) .deck-card-cap b, .deck-card:has(.map-preview) .deck-card-cap b{
+      color:#fffdf6; text-shadow:0 2px 10px rgba(0,0,0,.4);
+    }
     .slot-cv{position:absolute; left:49%; bottom:26px; width:21%; height:100%; z-index:5;}
     .slot-cv .c-cv{position:static; width:100%; height:100%; max-width:none; transform:rotate(-2deg);}
     .c-bhupath{left:30%; bottom:50px; width:17%; height:70%; transform:rotate(3deg); z-index:3;}
@@ -922,6 +947,8 @@
       </div>
       <h2 class="landing-title">Mapping the rural as it<br>is <span class="landing-hl"><span>actually lived</span></span>, not assumed.</h2>
     </div>
+
+    <div class="landing-spacer" aria-hidden="true"></div>
 
     <div class="deck">
      <div class="deck-art">
